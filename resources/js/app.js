@@ -154,7 +154,8 @@ function initAppLoader() {
             '/assets/hiasan.webp',
             '/assets/keranjang.webp',
             '/assets/pantaikenjeran.webp',
-            '/assets/mesinrusak.webp'
+            '/assets/mesinrusakfix.webp',
+            '/assets/pesaing.webp'
         ];
 
     const routesToPrefetch = Array.isArray(window.__SABI_PREFETCH_ROUTES) ? window.__SABI_PREFETCH_ROUTES : [];

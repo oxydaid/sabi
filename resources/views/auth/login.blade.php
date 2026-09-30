@@ -36,8 +36,14 @@
                             <div class="w-full rounded-2xl border-4 border-white bg-[#F8E57B] px-5 py-4 shadow-[0_10px_0_rgba(0,0,0,0.08)]">
                                 <div class="space-y-3">
                                     <div>
-                                        <label class="block text-xs md:text-sm text-[#2D7BFF] mb-1" for="name">Nama Panggilan / Lengkap</label>
-                                        <input id="name" name="name" type="text" value="{{ old('name') }}" placeholder="Tuliskan namamu di sini..." required autofocus
+                                        <label class="block text-xs md:text-sm text-[#2D7BFF] mb-1" for="name">Nama Lengkap</label>
+                                        <input id="name" name="name" type="text" value="{{ old('name') }}" placeholder="Tuliskan nama lengkap..." required autofocus
+                                            class="w-full h-11 rounded-xl bg-white border-2 border-white/80 px-4 text-slate-800 text-sm md:text-base font-['Plus_Jakarta_Sans'] font-bold outline-none focus:ring-4 focus:ring-[#2D7BFF]/30 placeholder:font-normal placeholder:text-slate-400">
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-xs md:text-sm text-[#2D7BFF] mb-1" for="no_absen">Nomor Absen</label>
+                                        <input id="no_absen" name="no_absen" type="text" value="{{ old('no_absen') }}" placeholder="Contoh: 12"
                                             class="w-full h-11 rounded-xl bg-white border-2 border-white/80 px-4 text-slate-800 text-sm md:text-base font-['Plus_Jakarta_Sans'] font-bold outline-none focus:ring-4 focus:ring-[#2D7BFF]/30 placeholder:font-normal placeholder:text-slate-400">
                                     </div>
 

@@ -196,11 +196,11 @@
                     </div>
                 </div>
 
-                <!-- Header Title (Tengah Atas) -->
-                <div class="absolute left-0 right-0 -top-2 sm:-top-3 md:-top-4 flex justify-center px-4 z-50 pointer-events-none">
+                <!-- Header Title (Tengah Atas - Desktop Asli, Mobile Kompak) -->
+                <div class="absolute left-0 right-0 -top-1 sm:-top-2 md:-top-4 lg:-top-9 flex justify-center px-4 z-20 pointer-events-none">
                     <img src="{{ asset('assets/idebisnisku.webp') }}" 
                          alt="Ide Bisnisku" 
-                         class="h-20 sm:h-24 md:h-32 lg:h-36 xl:h-40 w-auto drop-shadow-xl animate-banner-float select-none pointer-events-none">
+                         class="h-13 sm:h-15 md:h-20 lg:h-32 xl:h-36 w-auto drop-shadow-xl animate-banner-float select-none pointer-events-none">
                 </div>
 
                 <!-- Tombol & Modal Pengaturan Suara di Pojok Kanan Atas -->
@@ -227,12 +227,12 @@
                 <!-- ============================================================
                      5. PANEL BUBBLE CHAT BESAR DI TENGAH - KANAN
                      ============================================================ -->
-                <div class="absolute z-30 left-[180px] sm:left-[220px] md:left-[290px] lg:left-[360px] xl:left-[410px] right-3 sm:right-6 md:right-10 top-[51%] -translate-y-1/2 flex items-center justify-center pointer-events-auto">
+                <div class="absolute z-30 left-[180px] sm:left-[220px] md:left-[290px] lg:left-[360px] xl:left-[410px] right-3 sm:right-6 md:right-10 top-[56%] sm:top-[56%] md:top-[54%] lg:top-[53%] -translate-y-1/2 flex items-center justify-center pointer-events-auto">
                     
                     <div class="relative w-full max-w-3xl animate-bubble-float select-none">
                         
                         <!-- White Large Speech Bubble Card -->
-                        <div class="bg-white rounded-[28px] sm:rounded-[36px] md:rounded-[42px] border-4 border-white p-4 sm:p-6 md:p-8 max-h-[58vh] md:max-h-[62vh] overflow-y-auto bubble-card-shadow">
+                        <div class="bg-white rounded-[24px] sm:rounded-[32px] md:rounded-[38px] border-4 border-white p-3.5 sm:p-5 md:p-7 max-h-[52vh] sm:max-h-[54vh] md:max-h-[50vh] lg:max-h-[55vh] overflow-y-auto bubble-card-shadow">
                             
                             <!-- STEP 1: Pembukaan (Karakter: c_kerang) -->
                             <div id="step1" class="step-panel active flex-col items-center justify-center text-center py-6 px-2 sm:px-6">

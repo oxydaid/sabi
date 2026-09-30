@@ -16,32 +16,68 @@ class AuthController extends Controller
 
     public function login(Request $request)
     {
-        if ($request->filled('name')) {
+        if ($request->filled('name') || $request->filled('no_absen')) {
             $data = $request->validate([
-                'name' => ['required', 'string', 'max:50'],
+                'name' => ['required', 'string', 'max:100'],
+                'no_absen' => ['nullable', 'string', 'max:20'],
                 'avatar' => ['nullable', 'string', 'in:co,ce'],
             ]);
 
             $name = trim($data['name']);
+            $noAbsen = isset($data['no_absen']) && trim($data['no_absen']) !== '' ? trim($data['no_absen']) : null;
             $avatar = $data['avatar'] ?? 'co';
 
-            $user = User::where('name', $name)->first();
-            if (! $user) {
-                $baseEmail = strtolower(preg_replace('/[^a-z0-9]/', '', $name));
-                if (empty($baseEmail)) {
-                    $baseEmail = 'pengusaha';
-                }
-                $email = $baseEmail.'_'.time().'@sabi.local';
+            $user = null;
 
-                $user = User::create([
-                    'name' => $name,
-                    'email' => $email,
-                    'password' => bcrypt('sabi123'),
-                    'avatar' => $avatar,
-                ]);
+            if (!empty($noAbsen)) {
+                $userByAbsen = User::where('is_admin', 0)->where('no_absen', $noAbsen)->first();
+
+                if ($userByAbsen) {
+                    if (strcasecmp($userByAbsen->name, $name) === 0) {
+                        $user = $userByAbsen;
+                    } else {
+                        return back()
+                            ->withInput()
+                            ->withErrors(['no_absen' => 'Nomor absen ' . $noAbsen . ' sudah digunakan oleh ' . $userByAbsen->name . '. Silakan gunakan nomor absenmu sendiri!']);
+                    }
+                } else {
+                    $userByName = User::where('is_admin', 0)->where('name', $name)->first();
+
+                    if ($userByName) {
+                        $userByName->update(['no_absen' => $noAbsen]);
+                        $user = $userByName;
+                    } else {
+                        $cleanName = strtolower(preg_replace('/[^a-z0-9]/', '', $name)) ?: 'siswa';
+                        $emailPrefix = "absen_{$noAbsen}_{$cleanName}";
+                        $email = $emailPrefix . '@sabi.local';
+
+                        if (User::where('email', $email)->exists()) {
+                            $email = $emailPrefix . '_' . time() . '@sabi.local';
+                        }
+
+                        $user = User::create([
+                            'name' => $name,
+                            'no_absen' => $noAbsen,
+                            'email' => $email,
+                            'password' => bcrypt('sabi123'),
+                            'avatar' => $avatar,
+                        ]);
+                    }
+                }
             } else {
-                if (! empty($avatar)) {
-                    $user->update(['avatar' => $avatar]);
+                $user = User::where('is_admin', 0)->where('name', $name)->first();
+
+                if (! $user) {
+                    $cleanName = strtolower(preg_replace('/[^a-z0-9]/', '', $name)) ?: 'siswa';
+                    $email = "{$cleanName}_" . time() . '@sabi.local';
+
+                    $user = User::create([
+                        'name' => $name,
+                        'no_absen' => null,
+                        'email' => $email,
+                        'password' => bcrypt('sabi123'),
+                        'avatar' => $avatar,
+                    ]);
                 }
             }
 

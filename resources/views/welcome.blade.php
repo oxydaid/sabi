@@ -36,6 +36,8 @@
                 "{{ asset('assets/panduan_button.webp') }}",
                 "{{ asset('assets/tentang_button.webp') }}",
                 "{{ asset('assets/pengaturan_button.webp') }}",
+                "{{ asset('assets/profile_button.webp') }}",
+                "{{ asset('assets/pengertian_media.webp') }}",
                 "{{ asset('assets/home_button.webp') }}",
                 "{{ asset('assets/left_button.webp') }}",
                 "{{ asset('assets/right_button.webp') }}",
@@ -54,7 +56,7 @@
                 "{{ asset('assets/hiasan.webp') }}",
                 "{{ asset('assets/keranjang.webp') }}",
                 "{{ asset('assets/pantaikenjeran.webp') }}",
-                "{{ asset('assets/mesinrusak.webp') }}",
+                "{{ asset('assets/mesinrusakfix.webp') }}",
                 "{{ asset('assets/pesaing.webp') }}"
             ];
             window.__SABI_PREFETCH_ROUTES = [

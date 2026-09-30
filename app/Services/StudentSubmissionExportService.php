@@ -77,21 +77,22 @@ class StudentSubmissionExportService
             $sheet,
             'REKAPITULASI PROGRES & JAWABAN SISWA - MEDIA SABI',
             'Data kumulatif pengerjaan dan hasil jawaban siswa di seluruh modul bisnisku',
-            'G'
+            'H'
         );
 
         // Column Headers
         $headers = [
             'A4' => 'No.',
             'B4' => 'Nama Siswa',
-            'C4' => '1. Ide Bisnis',
-            'D4' => '2. Game Belanja',
-            'E4' => '2. Hitung Sisa Modal',
-            'F4' => '3. Hitung Uang Usaha',
-            'G4' => '3. Solusi Tabungan & Investasi',
+            'C4' => 'No. Absen',
+            'D4' => '1. Ide Bisnis',
+            'E4' => '2. Game Belanja',
+            'F4' => '2. Hitung Sisa Modal',
+            'G4' => '3. Hitung Uang Usaha',
+            'H4' => '3. Solusi Tabungan & Investasi',
         ];
 
-        $this->applyTableHeaders($sheet, $headers, 'A4:G4', '0077B6');
+        $this->applyTableHeaders($sheet, $headers, 'A4:H4', '0077B6');
 
         $row = 5;
         $no = 1;
@@ -155,15 +156,17 @@ class StudentSubmissionExportService
 
             $sheet->setCellValue("A{$row}", $no);
             $sheet->setCellValue("B{$row}", $user->name ?? 'Tamu');
-            $sheet->setCellValue("C{$row}", $ideText);
-            $sheet->setCellValue("D{$row}", $gameText);
-            $sheet->setCellValue("E{$row}", $modalText);
-            $sheet->setCellValue("F{$row}", $totalUsahaText);
-            $sheet->setCellValue("G{$row}", $kasusCombined);
+            $sheet->setCellValue("C{$row}", $user->no_absen ?? '-');
+            $sheet->setCellValue("D{$row}", $ideText);
+            $sheet->setCellValue("E{$row}", $gameText);
+            $sheet->setCellValue("F{$row}", $modalText);
+            $sheet->setCellValue("G{$row}", $totalUsahaText);
+            $sheet->setCellValue("H{$row}", $kasusCombined);
 
-            $this->applyDataRowStyle($sheet, $row, 'A', 'G', ($no % 2 === 0));
+            $this->applyDataRowStyle($sheet, $row, 'A', 'H', ($no % 2 === 0));
 
             $sheet->getStyle("A{$row}")->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
+            $sheet->getStyle("C{$row}")->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
 
             $row++;
             $no++;
@@ -171,7 +174,7 @@ class StudentSubmissionExportService
 
         if ($users->isEmpty()) {
             $sheet->setCellValue("A5", "Belum ada data siswa terdaftar.");
-            $sheet->mergeCells("A5:G5");
+            $sheet->mergeCells("A5:H5");
             $sheet->getStyle("A5")->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
             $sheet->getRowDimension(5)->setRowHeight(30);
         }
@@ -179,14 +182,15 @@ class StudentSubmissionExportService
         $this->setColumnWidths($sheet, [
             'A' => 6,
             'B' => 26,
-            'C' => 38,
-            'D' => 28,
+            'C' => 12,
+            'D' => 38,
             'E' => 28,
-            'F' => 26,
-            'G' => 44,
+            'F' => 28,
+            'G' => 26,
+            'H' => 44,
         ]);
 
-        $sheet->setAutoFilter('A4:G' . max(4, $row - 1));
+        $sheet->setAutoFilter('A4:H' . max(4, $row - 1));
         $sheet->freezePane('A5');
     }
 
@@ -202,18 +206,19 @@ class StudentSubmissionExportService
             $sheet,
             'LOG DETAIL SEMUA JAWABAN SISWA - SABI',
             'Daftar kronologis seluruh rekaman pengumpulan jawaban siswa di setiap tahapan materi',
-            'E'
+            'F'
         );
 
         $headers = [
             'A4' => 'No.',
             'B4' => 'Nama Siswa',
-            'C4' => 'Modul / Tahapan',
-            'D4' => 'Isi Jawaban Siswa',
-            'E4' => 'Waktu Masuk',
+            'C4' => 'No. Absen',
+            'D4' => 'Modul / Tahapan',
+            'E4' => 'Isi Jawaban Siswa',
+            'F4' => 'Waktu Masuk',
         ];
 
-        $this->applyTableHeaders($sheet, $headers, 'A4:E4', '023E8A');
+        $this->applyTableHeaders($sheet, $headers, 'A4:F4', '023E8A');
 
         $row = 5;
         $no = 1;
@@ -231,15 +236,17 @@ class StudentSubmissionExportService
 
             $sheet->setCellValue("A{$row}", $no);
             $sheet->setCellValue("B{$row}", $sub->user->name ?? 'Siswa (Telah Dihapus)');
-            $sheet->setCellValue("C{$row}", $moduleName);
-            $sheet->setCellValue("D{$row}", $sub->answer_text ?? '-');
-            $sheet->setCellValue("E{$row}", $sub->created_at ? $sub->created_at->translatedFormat('d M Y, H:i:s') : '-');
+            $sheet->setCellValue("C{$row}", $sub->user->no_absen ?? '-');
+            $sheet->setCellValue("D{$row}", $moduleName);
+            $sheet->setCellValue("E{$row}", $sub->answer_text ?? '-');
+            $sheet->setCellValue("F{$row}", $sub->created_at ? $sub->created_at->translatedFormat('d M Y, H:i:s') : '-');
 
-            $this->applyDataRowStyle($sheet, $row, 'A', 'E', ($no % 2 === 0));
+            $this->applyDataRowStyle($sheet, $row, 'A', 'F', ($no % 2 === 0));
 
             $sheet->getStyle("A{$row}")->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
             $sheet->getStyle("C{$row}")->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
-            $sheet->getStyle("E{$row}")->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
+            $sheet->getStyle("D{$row}")->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
+            $sheet->getStyle("F{$row}")->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
 
             $row++;
             $no++;
@@ -247,7 +254,7 @@ class StudentSubmissionExportService
 
         if ($submissions->isEmpty()) {
             $sheet->setCellValue("A5", "Belum ada log jawaban tersimpan.");
-            $sheet->mergeCells("A5:E5");
+            $sheet->mergeCells("A5:F5");
             $sheet->getStyle("A5")->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
             $sheet->getRowDimension(5)->setRowHeight(30);
         }
@@ -255,12 +262,13 @@ class StudentSubmissionExportService
         $this->setColumnWidths($sheet, [
             'A' => 6,
             'B' => 26,
-            'C' => 24,
-            'D' => 52,
-            'E' => 22,
+            'C' => 12,
+            'D' => 24,
+            'E' => 52,
+            'F' => 22,
         ]);
 
-        $sheet->setAutoFilter('A4:E' . max(4, $row - 1));
+        $sheet->setAutoFilter('A4:F' . max(4, $row - 1));
         $sheet->freezePane('A5');
     }
 
@@ -276,18 +284,19 @@ class StudentSubmissionExportService
             $sheet,
             'DETAIL JAWABAN: 1. IDE BISNISKU',
             'Rincian gagasan usaha dan alasan pemilihan ide bisnis yang dirancang oleh siswa',
-            'E'
+            'F'
         );
 
         $headers = [
             'A4' => 'No.',
             'B4' => 'Nama Siswa',
-            'C4' => 'Ide Bisnis / Usaha',
-            'D4' => 'Alasan Memilih Ide Tersebut',
-            'E4' => 'Waktu Submit',
+            'C4' => 'No. Absen',
+            'D4' => 'Ide Bisnis / Usaha',
+            'E4' => 'Alasan Memilih Ide Tersebut',
+            'F4' => 'Waktu Submit',
         ];
 
-        $this->applyTableHeaders($sheet, $headers, 'A4:E4', 'D97706'); // Warm Amber theme
+        $this->applyTableHeaders($sheet, $headers, 'A4:F4', 'D97706'); // Warm Amber theme
 
         $row = 5;
         $no = 1;
@@ -299,14 +308,16 @@ class StudentSubmissionExportService
 
             $sheet->setCellValue("A{$row}", $no);
             $sheet->setCellValue("B{$row}", $sub->user->name ?? 'Siswa (Telah Dihapus)');
-            $sheet->setCellValue("C{$row}", $ide);
-            $sheet->setCellValue("D{$row}", $alasan);
-            $sheet->setCellValue("E{$row}", $sub->created_at ? $sub->created_at->translatedFormat('d M Y, H:i:s') : '-');
+            $sheet->setCellValue("C{$row}", $sub->user->no_absen ?? '-');
+            $sheet->setCellValue("D{$row}", $ide);
+            $sheet->setCellValue("E{$row}", $alasan);
+            $sheet->setCellValue("F{$row}", $sub->created_at ? $sub->created_at->translatedFormat('d M Y, H:i:s') : '-');
 
-            $this->applyDataRowStyle($sheet, $row, 'A', 'E', ($no % 2 === 0));
+            $this->applyDataRowStyle($sheet, $row, 'A', 'F', ($no % 2 === 0));
 
             $sheet->getStyle("A{$row}")->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
-            $sheet->getStyle("E{$row}")->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
+            $sheet->getStyle("C{$row}")->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
+            $sheet->getStyle("F{$row}")->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
 
             $row++;
             $no++;
@@ -314,7 +325,7 @@ class StudentSubmissionExportService
 
         if ($submissions->isEmpty()) {
             $sheet->setCellValue("A5", "Belum ada jawaban ide bisnis.");
-            $sheet->mergeCells("A5:E5");
+            $sheet->mergeCells("A5:F5");
             $sheet->getStyle("A5")->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
             $sheet->getRowDimension(5)->setRowHeight(30);
         }
@@ -322,12 +333,13 @@ class StudentSubmissionExportService
         $this->setColumnWidths($sheet, [
             'A' => 6,
             'B' => 26,
-            'C' => 45,
+            'C' => 12,
             'D' => 45,
-            'E' => 22,
+            'E' => 45,
+            'F' => 22,
         ]);
 
-        $sheet->setAutoFilter('A4:E' . max(4, $row - 1));
+        $sheet->setAutoFilter('A4:F' . max(4, $row - 1));
         $sheet->freezePane('A5');
     }
 
@@ -343,19 +355,20 @@ class StudentSubmissionExportService
             $sheet,
             'DETAIL JAWABAN: 2. RENCANA KEUANGAN',
             'Rincian simulasi game belanja kebutuhan produksi dan perhitungan sisa modal usaha',
-            'F'
+            'G'
         );
 
         $headers = [
             'A4' => 'No.',
             'B4' => 'Nama Siswa',
-            'C4' => 'Pilihan Belanja Kebutuhan',
-            'D4' => 'Total Belanja',
-            'E4' => 'Perhitungan Sisa Modal (Modal Awal Rp1jt)',
-            'F4' => 'Status Perhitungan',
+            'C4' => 'No. Absen',
+            'D4' => 'Pilihan Belanja Kebutuhan',
+            'E4' => 'Total Belanja',
+            'F4' => 'Perhitungan Sisa Modal (Modal Awal Rp1jt)',
+            'G4' => 'Status Perhitungan',
         ];
 
-        $this->applyTableHeaders($sheet, $headers, 'A4:F4', '059669'); // Emerald Green theme
+        $this->applyTableHeaders($sheet, $headers, 'A4:G4', '059669'); // Emerald Green theme
 
         $row = 5;
         $no = 1;
@@ -379,16 +392,18 @@ class StudentSubmissionExportService
 
             $sheet->setCellValue("A{$row}", $no);
             $sheet->setCellValue("B{$row}", $user->name ?? 'Tamu');
-            $sheet->setCellValue("C{$row}", !empty($selectedIds) ? "3 Item Kategori Produksi Terpilih (ID: " . implode(', ', $selectedIds) . ")" : 'Belum Selesai');
-            $sheet->setCellValue("D{$row}", $totalSpend ? 'Rp ' . number_format($totalSpend, 0, ',', '.') : '-');
-            $sheet->setCellValue("E{$row}", $numericAnswer ? 'Jawaban Siswa: Rp ' . number_format((int)$numericAnswer, 0, ',', '.') : ($modalSub->answer_text ?? 'Belum Selesai'));
-            $sheet->setCellValue("F{$row}", $modalSub ? ($isCorrect ? 'Benar (Sisa Rp300.000)' : 'Perlu Diperbaiki') : '-');
+            $sheet->setCellValue("C{$row}", $user->no_absen ?? '-');
+            $sheet->setCellValue("D{$row}", !empty($selectedIds) ? "3 Item Kategori Produksi Terpilih (ID: " . implode(', ', $selectedIds) . ")" : 'Belum Selesai');
+            $sheet->setCellValue("E{$row}", $totalSpend ? 'Rp ' . number_format($totalSpend, 0, ',', '.') : '-');
+            $sheet->setCellValue("F{$row}", $numericAnswer ? 'Jawaban Siswa: Rp ' . number_format((int)$numericAnswer, 0, ',', '.') : ($modalSub->answer_text ?? 'Belum Selesai'));
+            $sheet->setCellValue("G{$row}", $modalSub ? ($isCorrect ? 'Benar (Sisa Rp300.000)' : 'Perlu Diperbaiki') : '-');
 
-            $this->applyDataRowStyle($sheet, $row, 'A', 'F', ($no % 2 === 0));
+            $this->applyDataRowStyle($sheet, $row, 'A', 'G', ($no % 2 === 0));
 
             $sheet->getStyle("A{$row}")->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
-            $sheet->getStyle("D{$row}")->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
-            $sheet->getStyle("F{$row}")->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
+            $sheet->getStyle("C{$row}")->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
+            $sheet->getStyle("E{$row}")->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
+            $sheet->getStyle("G{$row}")->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
 
             $row++;
             $no++;
@@ -396,7 +411,7 @@ class StudentSubmissionExportService
 
         if ($no === 1) {
             $sheet->setCellValue("A5", "Belum ada data pengerjaan rencana keuangan.");
-            $sheet->mergeCells("A5:F5");
+            $sheet->mergeCells("A5:G5");
             $sheet->getStyle("A5")->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
             $sheet->getRowDimension(5)->setRowHeight(30);
         }
@@ -404,13 +419,14 @@ class StudentSubmissionExportService
         $this->setColumnWidths($sheet, [
             'A' => 6,
             'B' => 26,
-            'C' => 38,
-            'D' => 18,
-            'E' => 34,
-            'F' => 24,
+            'C' => 12,
+            'D' => 38,
+            'E' => 18,
+            'F' => 34,
+            'G' => 24,
         ]);
 
-        $sheet->setAutoFilter('A4:F' . max(4, $row - 1));
+        $sheet->setAutoFilter('A4:G' . max(4, $row - 1));
         $sheet->freezePane('A5');
     }
 
@@ -426,18 +442,19 @@ class StudentSubmissionExportService
             $sheet,
             'DETAIL JAWABAN: 3. PENGEMBANGAN BISNIS',
             'Rincian perhitungan total modal akhir serta analisis studi kasus tabungan dan investasi',
-            'E'
+            'F'
         );
 
         $headers = [
             'A4' => 'No.',
             'B4' => 'Nama Siswa',
-            'C4' => 'Hitung Total Uang Usaha (Rp1.5jt + Rp300rb)',
-            'D4' => 'Jawaban Kasus Tabungan',
-            'E4' => 'Jawaban Kasus Investasi',
+            'C4' => 'No. Absen',
+            'D4' => 'Hitung Total Uang Usaha (Rp1.5jt + Rp300rb)',
+            'E4' => 'Jawaban Kasus Tabungan',
+            'F4' => 'Jawaban Kasus Investasi',
         ];
 
-        $this->applyTableHeaders($sheet, $headers, 'A4:E4', '7C3AED'); // Purple theme
+        $this->applyTableHeaders($sheet, $headers, 'A4:F4', '7C3AED'); // Purple theme
 
         $row = 5;
         $no = 1;
@@ -461,14 +478,16 @@ class StudentSubmissionExportService
 
             $sheet->setCellValue("A{$row}", $no);
             $sheet->setCellValue("B{$row}", $user->name ?? 'Tamu');
-            $sheet->setCellValue("C{$row}", $totalText);
-            $sheet->setCellValue("D{$row}", $tabunganSub->answer_text ?? '-');
-            $sheet->setCellValue("E{$row}", $investasiSub->answer_text ?? '-');
+            $sheet->setCellValue("C{$row}", $user->no_absen ?? '-');
+            $sheet->setCellValue("D{$row}", $totalText);
+            $sheet->setCellValue("E{$row}", $tabunganSub->answer_text ?? '-');
+            $sheet->setCellValue("F{$row}", $investasiSub->answer_text ?? '-');
 
-            $this->applyDataRowStyle($sheet, $row, 'A', 'E', ($no % 2 === 0));
+            $this->applyDataRowStyle($sheet, $row, 'A', 'F', ($no % 2 === 0));
 
             $sheet->getStyle("A{$row}")->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
             $sheet->getStyle("C{$row}")->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
+            $sheet->getStyle("D{$row}")->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
 
             $row++;
             $no++;
@@ -476,7 +495,7 @@ class StudentSubmissionExportService
 
         if ($no === 1) {
             $sheet->setCellValue("A5", "Belum ada data pengerjaan pengembangan bisnis.");
-            $sheet->mergeCells("A5:E5");
+            $sheet->mergeCells("A5:F5");
             $sheet->getStyle("A5")->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
             $sheet->getRowDimension(5)->setRowHeight(30);
         }
@@ -484,12 +503,13 @@ class StudentSubmissionExportService
         $this->setColumnWidths($sheet, [
             'A' => 6,
             'B' => 26,
-            'C' => 28,
-            'D' => 45,
+            'C' => 12,
+            'D' => 28,
             'E' => 45,
+            'F' => 45,
         ]);
 
-        $sheet->setAutoFilter('A4:E' . max(4, $row - 1));
+        $sheet->setAutoFilter('A4:F' . max(4, $row - 1));
         $sheet->freezePane('A5');
     }
 

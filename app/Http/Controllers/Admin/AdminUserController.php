@@ -15,7 +15,10 @@ class AdminUserController extends AdminController
         $query = User::where('is_admin', 0)->withCount('submissions');
 
         if ($search) {
-            $query->where('name', 'like', "%{$search}%");
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
+                  ->orWhere('no_absen', 'like', "%{$search}%");
+            });
         }
 
         $users = $query->latest()->paginate(15)->withQueryString();

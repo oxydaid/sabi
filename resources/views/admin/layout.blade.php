@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="h-full bg-slate-50">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="bg-slate-50" style="height: auto; min-height: 100%; overflow-y: auto;">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -12,10 +12,22 @@
         <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
 
         @vite(['resources/css/app.css', 'resources/js/app.js'])
+        <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
+
+        <style>
+            html, body {
+                height: auto !important;
+                min-height: 100% !important;
+                overflow-x: hidden !important;
+                overflow-y: auto !important;
+                position: static !important;
+                -webkit-overflow-scrolling: touch !important;
+            }
+        </style>
     </head>
-    <body class="h-full font-['Jua'] text-slate-800 antialiased bg-[#F8FAFC] selection:bg-[#0077B6] selection:text-white" x-data="{ sidebarOpen: false }">
+    <body class="min-h-screen font-['Jua'] text-slate-800 antialiased bg-[#F8FAFC] selection:bg-[#0077B6] selection:text-white" style="height: auto; min-height: 100vh; overflow-y: auto;" x-data="{ sidebarOpen: false }">
         
-        <div class="min-h-full flex flex-col md:flex-row">
+        <div class="min-h-screen flex flex-col bg-[#F8FAFC]">
             
             <!-- Mobile Sidebar Backdrop -->
             <div x-show="sidebarOpen" 
@@ -29,12 +41,13 @@
                  class="fixed inset-0 z-40 bg-slate-900/30 backdrop-blur-xs md:hidden"
                  style="display: none;"></div>
 
-            <!-- Sidebar (Crisp White Clean Theme) -->
+            <!-- Sidebar (PERMANENTLY FIXED ON DESKTOP & SLIDE DRAWER ON MOBILE) -->
             <aside :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'"
-                   class="fixed inset-y-0 left-0 z-50 w-72 bg-white text-slate-800 flex flex-col transition-transform duration-300 ease-in-out md:static md:translate-x-0 shrink-0 shadow-lg md:shadow-none border-r border-slate-200/90">
+                   class="fixed inset-y-0 left-0 z-50 w-72 bg-white text-slate-800 flex flex-col transition-transform duration-300 ease-in-out shadow-lg md:shadow-none border-r border-slate-200/90 h-screen overflow-hidden"
+                   style="position: fixed; top: 0; bottom: 0; left: 0; width: 18rem; height: 100vh; z-index: 40;">
                 
                 <!-- Logo & Brand -->
-                <div class="p-6 border-b border-slate-100 flex items-center justify-between">
+                <div class="p-6 border-b border-slate-100 flex items-center justify-between shrink-0">
                     <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3 group">
                         <div class="w-11 h-11 rounded-2xl bg-sky-50 border border-sky-100 p-2 flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
                             <img src="{{ asset('assets/sabi.webp') }}" alt="SABI Logo" class="w-full h-auto object-contain">
@@ -98,7 +111,7 @@
                 </nav>
 
                 <!-- Admin Bottom Actions -->
-                <div class="p-4 border-t border-slate-100 space-y-2">
+                <div class="p-4 border-t border-slate-100 space-y-2 shrink-0 mt-auto bg-white">
                     <a href="{{ route('menu') }}" class="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-sky-50 hover:bg-sky-100 text-[#0077B6] text-xs font-bold transition-all border border-sky-100">
                         <svg class="w-4 h-4 text-[#0077B6]" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
@@ -119,8 +132,8 @@
 
             </aside>
 
-            <!-- Main Content Area -->
-            <div class="flex-1 flex flex-col min-w-0 overflow-hidden bg-[#F8FAFC]">
+            <!-- Main Content Area (Offset by md:pl-72 for fixed sidebar) -->
+            <div class="flex-1 flex flex-col min-w-0 md:pl-72 bg-[#F8FAFC]">
                 
                 <!-- Top Header -->
                 <header class="bg-white border-b border-slate-200/80 sticky top-0 z-30 shadow-xs">
@@ -148,7 +161,7 @@
                 </header>
 
                 <!-- Page Body -->
-                <main class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 bg-[#F8FAFC]">
+                <main class="flex-1 p-4 sm:p-6 lg:p-8 bg-[#F8FAFC]">
                     <div class="max-w-7xl mx-auto space-y-6">
                         
                         <!-- Success Alert -->

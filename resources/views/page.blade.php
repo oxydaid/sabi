@@ -105,9 +105,9 @@
                         </button>
                     </div>
 
-                    <!-- Tombol Lanjut di Pojok Kanan Atas (ke Capaian & Tujuan) -->
+                    <!-- Tombol Lanjut di Pojok Kanan Atas -->
                     <div id="tentangMediaNextWrap" class="absolute top-3 right-3 sm:top-4 sm:right-5 md:top-5 md:right-6 z-30">
-                        <button type="button" id="tentangMediaBtnNext" onclick="switchTentangMediaSlide('capaian')" data-sfx="hover" class="transition-transform hover:scale-105 active:scale-95 cursor-pointer block">
+                        <button type="button" id="tentangMediaBtnNext" onclick="handleTentangMediaNext()" data-sfx="hover" class="transition-transform hover:scale-105 active:scale-95 cursor-pointer block">
                             <img src="{{ asset('assets/right_button.webp') }}" alt="Lanjut" class="w-11 sm:w-13 md:w-16 h-auto drop-shadow-md">
                         </button>
                     </div>
@@ -586,8 +586,29 @@
             @elseif (($slug ?? '') === 'tentang-media')
                 <div class="absolute inset-x-0 top-[15%] md:top-[18%] bottom-3 md:bottom-5 flex flex-col items-center justify-center px-4 md:px-8 overflow-y-auto">
                     
-                    <!-- Slide 1: Profil Pengembang (Langsung tanpa panel putih, ukuran ekstra besar) -->
-                    <div id="tabContentProfil" class="flex-1 w-full flex items-center justify-center py-2 overflow-visible">
+                    <!-- Slide 1: Pengertian Media (Ukuran Disamakan dengan Capaian Pembelajaran) -->
+                    <div id="tabContentPengertian" class="flex-1 w-full flex items-center justify-center py-2 overflow-visible">
+                        <div class="w-full flex justify-center max-w-6xl mx-auto px-2 sm:px-4">
+                            <img src="{{ asset('assets/pengertian_media.webp') }}" 
+                                 alt="Pengertian Media" 
+                                 class="w-full max-w-[260px] sm:max-w-[380px] md:max-w-[480px] lg:max-w-[540px] max-h-[60vh] sm:max-h-[66vh] md:max-h-[72vh] object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.3)] hover:scale-105 transition-transform duration-300 select-none">
+                        </div>
+                    </div>
+
+                    <!-- Slide 2: Capaian dan Tujuan Pembelajaran (Side-by-side) -->
+                    <div id="tabContentCapaian" class="hidden flex-1 w-full flex items-center justify-center py-2 overflow-visible">
+                        <div class="grid grid-cols-2 gap-2.5 sm:gap-6 md:gap-8 lg:gap-14 items-center justify-items-center w-full max-w-6xl mx-auto px-2 sm:px-4">
+                            <div class="w-full flex justify-center">
+                                <img src="{{ asset('assets/CAPAIAN.webp') }}" alt="Capaian Pembelajaran" class="w-full max-w-[260px] sm:max-w-[380px] md:max-w-[480px] lg:max-w-[540px] max-h-[60vh] sm:max-h-[66vh] md:max-h-[72vh] object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.3)] hover:scale-105 transition-transform duration-300 select-none">
+                            </div>
+                            <div class="w-full flex justify-center">
+                                <img src="{{ asset('assets/TUJUAN.webp') }}" alt="Tujuan Pembelajaran" class="w-full max-w-[260px] sm:max-w-[380px] md:max-w-[480px] lg:max-w-[540px] max-h-[60vh] sm:max-h-[66vh] md:max-h-[72vh] object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.3)] hover:scale-105 transition-transform duration-300 select-none">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 3: Profil Tim Pengembang -->
+                    <div id="tabContentProfil" class="hidden flex-1 w-full flex items-center justify-center py-2 overflow-visible">
                         <div class="grid grid-cols-3 gap-3 sm:gap-6 md:gap-8 lg:gap-12 items-center justify-items-center w-full max-w-7xl mx-auto px-2 sm:px-4">
                             <div class="w-full flex justify-center">
                                 <img src="{{ asset('assets/pengembang1.webp') }}" alt="Pengembang 1" class="w-full max-w-[280px] sm:max-w-[340px] md:max-w-[400px] lg:max-w-[460px] max-h-[62vh] md:max-h-[68vh] object-contain drop-shadow-[0_12px_24px_rgba(0,0,0,0.3)] hover:scale-105 transition-transform duration-300 select-none">
@@ -601,43 +622,39 @@
                         </div>
                     </div>
 
-                    <!-- Slide 2: Capaian dan Tujuan Pembelajaran (Dibuat sampingan / side-by-side di mobile maupun desktop) -->
-                    <div id="tabContentCapaian" class="hidden flex-1 w-full flex items-center justify-center py-2 overflow-visible">
-                        <div class="grid grid-cols-2 gap-2.5 sm:gap-6 md:gap-8 lg:gap-14 items-center justify-items-center w-full max-w-6xl mx-auto px-2 sm:px-4">
-                            <div class="w-full flex justify-center">
-                                <img src="{{ asset('assets/CAPAIAN.webp') }}" alt="Capaian Pembelajaran" class="w-full max-w-[260px] sm:max-w-[380px] md:max-w-[480px] lg:max-w-[540px] max-h-[60vh] sm:max-h-[66vh] md:max-h-[72vh] object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.3)] hover:scale-105 transition-transform duration-300 select-none">
-                            </div>
-                            <div class="w-full flex justify-center">
-                                <img src="{{ asset('assets/TUJUAN.webp') }}" alt="Tujuan Pembelajaran" class="w-full max-w-[260px] sm:max-w-[380px] md:max-w-[480px] lg:max-w-[540px] max-h-[60vh] sm:max-h-[66vh] md:max-h-[72vh] object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.3)] hover:scale-105 transition-transform duration-300 select-none">
-                            </div>
-                        </div>
-                    </div>
-
                 </div>
 
                 <script>
-                    let currentTentangMediaSlide = 'profil';
+                    const tentangMediaSlides = ['pengertian', 'capaian', 'profil'];
+                    let currentSlideIndex = 0;
 
-                    function switchTentangMediaSlide(slide) {
-                        currentTentangMediaSlide = slide;
-                        const contentProfil = document.getElementById('tabContentProfil');
+                    function updateTentangMediaSlideUI() {
+                        const currentSlide = tentangMediaSlides[currentSlideIndex];
+                        const contentPengertian = document.getElementById('tabContentPengertian');
                         const contentCapaian = document.getElementById('tabContentCapaian');
+                        const contentProfil = document.getElementById('tabContentProfil');
                         const nextWrap = document.getElementById('tentangMediaNextWrap');
 
-                        if (slide === 'profil') {
-                            if (contentProfil) contentProfil.classList.remove('hidden');
-                            if (contentCapaian) contentCapaian.classList.add('hidden');
-                            if (nextWrap) nextWrap.style.display = 'block';
-                        } else {
-                            if (contentProfil) contentProfil.classList.add('hidden');
-                            if (contentCapaian) contentCapaian.classList.remove('hidden');
-                            if (nextWrap) nextWrap.style.display = 'none';
+                        if (contentPengertian) contentPengertian.classList.toggle('hidden', currentSlide !== 'pengertian');
+                        if (contentCapaian) contentCapaian.classList.toggle('hidden', currentSlide !== 'capaian');
+                        if (contentProfil) contentProfil.classList.toggle('hidden', currentSlide !== 'profil');
+
+                        if (nextWrap) {
+                            nextWrap.style.display = (currentSlideIndex < tentangMediaSlides.length - 1) ? 'block' : 'none';
+                        }
+                    }
+
+                    function handleTentangMediaNext() {
+                        if (currentSlideIndex < tentangMediaSlides.length - 1) {
+                            currentSlideIndex++;
+                            updateTentangMediaSlideUI();
                         }
                     }
 
                     function handleTentangMediaBack() {
-                        if (currentTentangMediaSlide === 'capaian') {
-                            switchTentangMediaSlide('profil');
+                        if (currentSlideIndex > 0) {
+                            currentSlideIndex--;
+                            updateTentangMediaSlideUI();
                         } else {
                             if (window.sabiRouter) {
                                 window.sabiRouter.navigateTo("{{ route('menu') }}");

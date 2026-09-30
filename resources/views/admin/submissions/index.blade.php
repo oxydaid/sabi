@@ -107,15 +107,11 @@
                         @endphp
                         <tr class="hover:bg-slate-50/60 transition-colors">
                             <td class="py-4 px-6">
-                                <div class="flex items-center gap-3">
-                                    <div class="w-8 h-8 rounded-lg bg-slate-100 border border-slate-200 flex items-center justify-center p-0.5 shrink-0">
-                                        @if (($sub->user->avatar ?? '') === 'ce')
-                                            <img src="{{ asset('assets/karakterce.png') }}" alt="Perempuan" class="w-full h-full object-contain">
-                                        @else
-                                            <img src="{{ asset('assets/karakterco.png') }}" alt="Laki-laki" class="w-full h-full object-contain">
-                                        @endif
-                                    </div>
-                                    <span class="font-bold text-slate-900">{{ $sub->user->name ?? 'Siswa (Telah Dihapus)' }}</span>
+                                <div>
+                                    <div class="font-bold text-slate-900 text-sm">{{ $sub->user->name ?? 'Siswa (Telah Dihapus)' }}</div>
+                                    @if(!empty($sub->user->no_absen))
+                                        <div class="text-[11px] font-medium text-slate-400">Absen: {{ $sub->user->no_absen }}</div>
+                                    @endif
                                 </div>
                             </td>
                             <td class="py-4 px-6">
@@ -133,18 +129,22 @@
                             </td>
                             <td class="py-4 px-6 text-right whitespace-nowrap">
                                 <div class="flex items-center justify-end gap-2">
+                                    <script type="application/json" id="submission-data-{{ $sub->id }}">
+                                        {!! json_encode([
+                                            'id' => $sub->id,
+                                            'student_name' => $sub->user->name ?? 'Siswa Tamu',
+                                            'no_absen' => $sub->user->no_absen ?? '',
+                                            'module_name' => $moduleName,
+                                            'step_key' => $sub->step_key,
+                                            'answer_text' => $sub->answer_text,
+                                            'payload' => $sub->payload,
+                                            'created_at' => $sub->created_at ? $sub->created_at->translatedFormat('d F Y, H:i:s') : '-'
+                                        ], JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) !!}
+                                    </script>
+
                                     <button type="button"
-                                            @click="openDetail({{ json_encode([
-                                                'id' => $sub->id,
-                                                'student_name' => $sub->user->name ?? 'Siswa Tamu',
-                                                'avatar' => $sub->user->avatar ?? 'co',
-                                                'module_name' => $moduleName,
-                                                'step_key' => $sub->step_key,
-                                                'answer_text' => $sub->answer_text,
-                                                'payload' => $sub->payload,
-                                                'created_at' => $sub->created_at ? $sub->created_at->translatedFormat('d F Y, H:i:s') : '-'
-                                            ]) }})"
-                                            class="p-2 rounded-xl bg-slate-100 hover:bg-[#0077B6] hover:text-white text-slate-600 transition-all text-xs font-bold inline-flex items-center gap-1.5">
+                                            onclick="openSubmissionDetailById({{ $sub->id }})"
+                                            class="p-2 rounded-xl bg-slate-100 hover:bg-[#0077B6] hover:text-white text-slate-600 transition-all text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer">
                                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
@@ -154,7 +154,7 @@
 
                                     <form method="POST" action="{{ route('admin.submissions.destroy', $sub->id) }}" onsubmit="return confirm('Apakah Anda yakin ingin menghapus jawaban ini?')">
                                         @csrf
-                                        <button type="submit" class="p-2 rounded-xl bg-red-50 hover:bg-red-500 hover:text-white text-red-600 transition-all text-xs font-bold inline-flex items-center border border-red-100">
+                                        <button type="submit" class="p-2 rounded-xl bg-red-50 hover:bg-red-500 hover:text-white text-red-600 transition-all text-xs font-bold inline-flex items-center border border-red-100 cursor-pointer">
                                             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0" />
                                             </svg>
@@ -183,17 +183,20 @@
     </div>
 
     <!-- Detail Submission Modal -->
-    <div x-show="detailModal"
+    <div id="submissionDetailModal"
+         x-show="detailModal"
          x-transition:enter="transition ease-out duration-200"
          x-transition:enter-start="opacity-0"
          x-transition:enter-end="opacity-100"
          x-transition:leave="transition ease-in duration-150"
          x-transition:leave-start="opacity-100"
          x-transition:leave-end="opacity-0"
-         class="fixed inset-0 z-50 overflow-y-auto bg-slate-900/30 backdrop-blur-xs flex items-center justify-center p-4"
+         class="fixed inset-0 z-50 overflow-y-auto bg-slate-900/30 backdrop-blur-xs flex items-center justify-center p-4 hidden"
+         :class="{ 'hidden': !detailModal, 'flex': detailModal }"
          style="display: none;">
         
         <div @click.away="detailModal = false"
+             id="submissionDetailModalCard"
              class="w-full max-w-xl bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden transform transition-all">
             
             <div class="p-6 border-b border-slate-100 flex items-center justify-between bg-slate-50/80">
@@ -205,10 +208,10 @@
                     </div>
                     <div>
                         <h3 class="font-['Jua'] text-base text-slate-900">Detail Jawaban Siswa</h3>
-                        <p class="text-xs text-slate-500 font-medium" x-text="activeSubmission?.module_name"></p>
+                        <p class="text-xs text-slate-500 font-medium" id="modalModuleName" x-text="activeSubmission?.module_name"></p>
                     </div>
                 </div>
-                <button @click="detailModal = false" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors">
+                <button type="button" @click="detailModal = false" onclick="window.closeSubmissionDetailModal && window.closeSubmissionDetailModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors">
                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                     </svg>
@@ -220,32 +223,35 @@
                 <div class="flex items-center justify-between p-3.5 bg-slate-50 rounded-2xl border border-slate-100">
                     <div>
                         <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 block">Nama Siswa</span>
-                        <span class="font-bold text-sm text-slate-900" x-text="activeSubmission?.student_name"></span>
+                        <div class="flex items-center gap-2">
+                            <span class="font-bold text-sm text-slate-900" id="modalStudentName" x-text="activeSubmission?.student_name"></span>
+                            <span id="modalNoAbsen" class="px-2 py-0.5 rounded-md bg-sky-100 text-[#0077B6] text-xs font-bold" x-show="activeSubmission?.no_absen" x-text="'No. ' + activeSubmission?.no_absen"></span>
+                        </div>
                     </div>
                     <div class="text-right">
                         <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 block">Waktu Submit</span>
-                        <span class="text-xs font-semibold text-slate-600" x-text="activeSubmission?.created_at"></span>
+                        <span class="text-xs font-semibold text-slate-600" id="modalCreatedAt" x-text="activeSubmission?.created_at"></span>
                     </div>
                 </div>
 
                 <div>
                     <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">Teks Jawaban Siswa:</label>
                     <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-sm text-slate-800 leading-relaxed font-medium whitespace-pre-line max-h-60 overflow-y-auto"
+                         id="modalAnswerText"
                          x-text="activeSubmission?.answer_text"></div>
                 </div>
 
-                <template x-if="activeSubmission?.payload">
-                    <div>
-                        <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">Struktur Payload Data:</label>
-                        <pre class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-slate-700 text-xs font-mono overflow-x-auto max-h-40"
-                             x-text="JSON.stringify(activeSubmission?.payload, null, 2)"></pre>
-                    </div>
-                </template>
+                <div id="modalPayloadContainer" x-show="activeSubmission?.payload">
+                    <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">Struktur Payload Data:</label>
+                    <pre class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-slate-700 text-xs font-mono overflow-x-auto max-h-40"
+                         id="modalPayloadJson"
+                         x-text="JSON.stringify(activeSubmission?.payload, null, 2)"></pre>
+                </div>
 
             </div>
 
             <div class="p-4 border-t border-slate-100 bg-slate-50 flex justify-end">
-                <button @click="detailModal = false" class="px-5 py-2.5 rounded-xl bg-[#0077B6] hover:bg-[#005f92] text-white text-xs font-bold transition-all shadow-sm shadow-[#0077B6]/20">
+                <button type="button" @click="detailModal = false" onclick="window.closeSubmissionDetailModal && window.closeSubmissionDetailModal()" class="px-5 py-2.5 rounded-xl bg-[#0077B6] hover:bg-[#005f92] text-white text-xs font-bold transition-all shadow-sm shadow-[#0077B6]/20">
                     Tutup
                 </button>
             </div>
@@ -255,4 +261,67 @@
     </div>
 
 </div>
+
+<script>
+    window.openSubmissionDetailById = function(id) {
+        var scriptEl = document.getElementById('submission-data-' + id);
+        if (!scriptEl) {
+            console.error('Submission data script not found for id:', id);
+            return;
+        }
+        try {
+            var data = JSON.parse(scriptEl.textContent);
+            window.openSubmissionDetailModal(data);
+        } catch(err) {
+            console.error('Failed to parse submission data JSON:', err);
+        }
+    };
+
+    window.openSubmissionDetailModal = function(data) {
+        var modal = document.getElementById('submissionDetailModal');
+        if (!modal) return;
+        
+        var nameEl = document.getElementById('modalStudentName');
+        var absenEl = document.getElementById('modalNoAbsen');
+        var moduleEl = document.getElementById('modalModuleName');
+        var createdEl = document.getElementById('modalCreatedAt');
+        var answerEl = document.getElementById('modalAnswerText');
+        var payloadContainer = document.getElementById('modalPayloadContainer');
+        var payloadJson = document.getElementById('modalPayloadJson');
+        
+        if (nameEl) nameEl.textContent = data.student_name || 'Siswa';
+        if (moduleEl) moduleEl.textContent = data.module_name || '';
+        if (createdEl) createdEl.textContent = data.created_at || '-';
+        if (answerEl) answerEl.textContent = data.answer_text || '-';
+        
+        if (absenEl) {
+            if (data.no_absen) {
+                absenEl.textContent = 'No. ' + data.no_absen;
+                absenEl.style.display = 'inline-block';
+            } else {
+                absenEl.style.display = 'none';
+            }
+        }
+        
+        if (payloadContainer && payloadJson) {
+            if (data.payload && Object.keys(data.payload).length > 0) {
+                payloadJson.textContent = JSON.stringify(data.payload, null, 2);
+                payloadContainer.style.display = 'block';
+            } else {
+                payloadContainer.style.display = 'none';
+            }
+        }
+        
+        modal.classList.remove('hidden');
+        modal.style.display = 'flex';
+    };
+
+    window.closeSubmissionDetailModal = function() {
+        var modal = document.getElementById('submissionDetailModal');
+        if (modal) {
+            modal.classList.add('hidden');
+            modal.style.display = 'none';
+        }
+    };
+</script>
 @endsection

@@ -166,16 +166,19 @@
              style="background: linear-gradient(180deg, #9E531F 0%, #7E3E11 25%, #9E531F 30%, #6E330C 65%, #8A4416 70%, #522204 100%);">
             
             <!-- 4 Baut / Paku di Setiap Sudut Papan Kayu -->
-            <div class="absolute top-3 left-3 w-4 h-4 rounded-full bg-gradient-to-br from-[#E6BC7E] to-[#6A3F14] border border-[#3E1A04] shadow-inner flex items-center justify-center text-[10px] text-[#3E1A04] font-black select-none pointer-events-none">✕</div>
-            <div class="absolute top-3 right-3 w-4 h-4 rounded-full bg-gradient-to-br from-[#E6BC7E] to-[#6A3F14] border border-[#3E1A04] shadow-inner flex items-center justify-center text-[10px] text-[#3E1A04] font-black select-none pointer-events-none">✕</div>
-            <div class="absolute bottom-3 left-3 w-4 h-4 rounded-full bg-gradient-to-br from-[#E6BC7E] to-[#6A3F14] border border-[#3E1A04] shadow-inner flex items-center justify-center text-[10px] text-[#3E1A04] font-black select-none pointer-events-none">✕</div>
-            <div class="absolute bottom-3 right-3 w-4 h-4 rounded-full bg-gradient-to-br from-[#E6BC7E] to-[#6A3F14] border border-[#3E1A04] shadow-inner flex items-center justify-center text-[10px] text-[#3E1A04] font-black select-none pointer-events-none">✕</div>
+            <div class="absolute top-3 left-3 w-4 h-4 rounded-full bg-gradient-to-br from-[#E6BC7E] to-[#6A3F14] border border-[#3E1A04] shadow-inner flex items-center justify-center text-[10px] text-[#3E1A04] font-black select-none pointer-events-none"></div>
+            <div class="absolute top-3 right-3 w-4 h-4 rounded-full bg-gradient-to-br from-[#E6BC7E] to-[#6A3F14] border border-[#3E1A04] shadow-inner flex items-center justify-center text-[10px] text-[#3E1A04] font-black select-none pointer-events-none"></div>
+            <div class="absolute bottom-3 left-3 w-4 h-4 rounded-full bg-gradient-to-br from-[#E6BC7E] to-[#6A3F14] border border-[#3E1A04] shadow-inner flex items-center justify-center text-[10px] text-[#3E1A04] font-black select-none pointer-events-none"></div>
+            <div class="absolute bottom-3 right-3 w-4 h-4 rounded-full bg-gradient-to-br from-[#E6BC7E] to-[#6A3F14] border border-[#3E1A04] shadow-inner flex items-center justify-center text-[10px] text-[#3E1A04] font-black select-none pointer-events-none"></div>
 
             <!-- Tombol Tutup (X) -->
             <button type="button" 
                     onclick="closeNameModal()" 
-                    class="absolute -top-3.5 -right-3.5 w-10 h-10 rounded-full bg-gradient-to-b from-[#EF4444] to-[#B91C1C] hover:from-[#F87171] hover:to-[#DC2626] text-white font-bold text-lg flex items-center justify-center border-2 border-white shadow-[0_4px_8px_rgba(0,0,0,0.3)] transition-transform hover:scale-110 active:scale-95 cursor-pointer z-20">
-                ✕
+                    class="absolute -top-3.5 -right-3.5 w-10 h-10 rounded-full bg-gradient-to-b from-[#EF4444] to-[#B91C1C] hover:from-[#F87171] hover:to-[#DC2626] text-white font-bold text-lg flex items-center justify-center border-2 border-white shadow-[0_4px_8px_rgba(0,0,0,0.3)] transition-transform hover:scale-110 active:scale-95 cursor-pointer z-20"
+                    title="Tutup">
+                <svg class="w-5 h-5 text-white stroke-[2.8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
             </button>
 
             <!-- Header Modal Papan Kayu -->
@@ -186,37 +189,65 @@
                     Siapa Namamu?
                 </h2>
                 <p class="text-xs text-[#FFE8A3] font-medium mt-0.5">
-                    Tuliskan namamu untuk memulai petualangan!
+                    Masukkan nama dan nomor absen untuk memulai petualangan!
                 </p>
             </div>
 
             <!-- Bagian Dalam: Kartu Papan / Kertas Perkamen -->
             <div class="rounded-2xl border-3 border-[#612A07] bg-gradient-to-b from-[#FFFDF0] to-[#FCEEC7] p-4 md:p-5 shadow-[inset_0_2px_4px_rgba(0,0,0,0.15)]">
+                @if ($errors->any())
+                    <div class="mb-3 rounded-xl bg-red-100 border-2 border-red-400 p-2.5 text-center text-xs font-bold text-red-700 font-['Plus_Jakarta_Sans'] shadow-sm">
+                        {{ $errors->first() }}
+                    </div>
+                @endif
+
                 <form method="POST" action="{{ route('login') }}" class="w-full">
                     @csrf
                     <!-- Default avatar (1 karakter saja) -->
                     <input type="hidden" name="avatar" value="co">
 
                     <div class="space-y-3">
-                        <!-- Input Nama -->
+                        <!-- Input Nama Lengkap -->
                         <div>
-                            <label class="block text-xs md:text-sm font-bold text-[#6D360B] mb-1.5 text-left" for="modal_name">
-                                Nama Panggilan / Lengkap Kamu
+                            <label class="block text-xs md:text-sm font-bold text-[#6D360B] mb-1 text-left" for="modal_name">
+                                Nama Lengkap
                             </label>
                             <input id="modal_name" 
                                    name="name" 
                                    type="text" 
-                                   placeholder="Ketik namamu di sini..." 
+                                   value="{{ old('name') }}"
+                                   placeholder="Contoh: Budi Santoso" 
                                    required 
+                                   autocomplete="name"
+                                   class="w-full h-11 md:h-12 rounded-xl bg-white border-2 border-[#A85D25] px-4 text-amber-950 text-sm md:text-base font-semibold outline-none focus:ring-4 focus:ring-[#E68A2E]/35 focus:border-[#7A3408] placeholder:font-normal placeholder:text-amber-800/40 shadow-inner font-['Jua']">
+                        </div>
+
+                        <!-- Input Nomor Absen -->
+                        <div>
+                            <label class="block text-xs md:text-sm font-bold text-[#6D360B] mb-1 text-left" for="modal_no_absen">
+                                Nomor Absen
+                            </label>
+                            <input id="modal_no_absen" 
+                                   name="no_absen" 
+                                   type="text" 
+                                   value="{{ old('no_absen') }}"
+                                   placeholder="Contoh: 12" 
                                    autocomplete="off"
-                                   class="w-full h-12 rounded-xl bg-white border-2 border-[#A85D25] px-4 text-amber-950 text-base md:text-lg font-semibold outline-none focus:ring-4 focus:ring-[#E68A2E]/35 focus:border-[#7A3408] placeholder:font-normal placeholder:text-amber-800/40 shadow-inner font-['Jua']">
+                                   class="w-full h-11 md:h-12 rounded-xl bg-white border-2 border-[#A85D25] px-4 text-amber-950 text-sm md:text-base font-semibold outline-none focus:ring-4 focus:ring-[#E68A2E]/35 focus:border-[#7A3408] placeholder:font-normal placeholder:text-amber-800/40 shadow-inner font-['Jua']">
+                        </div>
+
+                        <!-- Informasi Lanjutan Progres -->
+                        <div class="bg-amber-100/80 border border-amber-300/80 rounded-xl p-2.5 text-left">
+                            <p class="text-[11px] leading-tight text-amber-950/85 font-['Plus_Jakarta_Sans'] font-semibold">
+                                Petunjuk: Jika session habis atau masuk lewat perangkat lain, gunakan <span class="font-bold text-[#8A4416]">Nomor Absen / Nama</span> yang sama agar progres belajarmu langsung tersambung kembali.
+                            </p>
                         </div>
 
                         <!-- Tombol Submit -->
-                        <div class="pt-2">
+                        <div class="pt-1">
                             <button type="submit"
-                                    class="w-full rounded-full border-3 border-white/90 bg-gradient-to-b from-[#4ADE80] via-[#22C55E] to-[#15803D] py-3 text-white font-bold text-lg md:text-xl tracking-wide shadow-[0_6px_0_#0F5128,0_10px_15px_rgba(0,0,0,0.2)] hover:brightness-110 active:translate-y-[2px] active:shadow-[0_2px_0_#0F5128] transition-all cursor-pointer font-['Jua']">
-                                Mulai Belajar! ⛵
+                                    class="w-full rounded-full border-3 border-white/90 bg-gradient-to-b from-[#4ADE80] via-[#22C55E] to-[#15803D] py-2.5 md:py-3 text-white font-bold text-lg md:text-xl tracking-wide shadow-[0_6px_0_#0F5128,0_10px_15px_rgba(0,0,0,0.2)] hover:brightness-110 active:translate-y-[2px] active:shadow-[0_2px_0_#0F5128] transition-all cursor-pointer font-['Jua']">
+                                Mulai Belajar!
                             </button>
                         </div>
                     </div>
@@ -264,4 +295,10 @@
                 closeNameModal();
             }
         });
+
+        @if ($errors->any())
+            document.addEventListener('DOMContentLoaded', function() {
+                openNameModal();
+            });
+        @endif
     </script>

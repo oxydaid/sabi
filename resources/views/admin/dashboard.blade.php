@@ -189,19 +189,10 @@
                     <div class="space-y-3">
                         @foreach ($recentStudents as $student)
                             <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-100">
-                                <div class="flex items-center gap-3 min-w-0">
-                                    <div class="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center p-1 shrink-0">
-                                        @if ($student->avatar === 'ce')
-                                            <img src="{{ asset('assets/karakterce.png') }}" alt="Perempuan" class="w-full h-full object-contain">
-                                        @else
-                                            <img src="{{ asset('assets/karakterco.png') }}" alt="Laki-laki" class="w-full h-full object-contain">
-                                        @endif
-                                    </div>
-                                    <div class="min-w-0">
-                                        <div class="font-bold text-sm text-slate-900 truncate">{{ $student->name }}</div>
-                                        <div class="text-[11px] font-medium text-slate-400">
-                                            {{ $student->avatar === 'ce' ? 'Perempuan' : 'Laki-laki' }}
-                                        </div>
+                                <div class="min-w-0">
+                                    <div class="font-bold text-sm text-slate-900 truncate">{{ $student->name }}</div>
+                                    <div class="text-[11px] font-medium text-slate-400">
+                                        {{ $student->avatar === 'ce' ? 'Perempuan' : 'Laki-laki' }} @if($student->no_absen) • Absen {{ $student->no_absen }} @endif
                                     </div>
                                 </div>
                                 <span class="text-[10px] font-bold text-slate-400 shrink-0">

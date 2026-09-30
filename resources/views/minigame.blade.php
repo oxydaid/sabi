@@ -1279,7 +1279,7 @@
 
                     ctx.save();
                     // Draw rounded pill background
-                    const badgeText = npc.gateUnlocked ? "💬 [E] Bicara" : "❓ [E] Tantangan";
+                    const badgeText = npc.gateUnlocked ? " [E] Bicara" : " [E] Tantangan";
                     ctx.font = "bold 13px 'Paytone One', 'Outfit', sans-serif";
                     const textWidth = ctx.measureText(badgeText).width;
                     const badgeW = textWidth + 20;
@@ -1381,7 +1381,7 @@
             if (selected === correct) {
                 btnElem.classList.add('selected-correct');
                 fb.className = 'mt-4 p-3 rounded-xl text-center text-sm font-bold bg-green-100 text-green-800 border border-green-300';
-                fb.textContent = '🎉 BENAR! Kuis Berhasil Dijawab!';
+                fb.textContent = 'BENAR! Kuis Berhasil Dijawab!';
                 sfx.playCorrect();
                 npc.gateUnlocked = true; state.quizCorrectCount++; state.score += 100;
                 document.getElementById('scoreCount').textContent = state.score;
@@ -1392,7 +1392,7 @@
             } else {
                 btnElem.classList.add('selected-wrong');
                 fb.className = 'mt-4 p-3 rounded-xl text-center text-sm font-bold bg-red-100 text-red-800 border border-red-300';
-                fb.textContent = '❌ Belum tepat. Coba pilih lagi!';
+                fb.textContent = ' Belum tepat. Coba pilih lagi!';
                 sfx.playWrong();
             }
         }

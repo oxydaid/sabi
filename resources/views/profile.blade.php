@@ -38,10 +38,17 @@
                 <div class="w-full max-w-md flex flex-col items-center">
                     <div class="w-[220px] md:w-[260px] rounded-2xl bg-white p-5 shadow-[0_10px_0_rgba(0,0,0,0.12)] border-4 border-white">
                         <img src="{{ $avatarSrc }}" alt="Avatar" class="w-full h-auto">
-                        <div class="mt-4">
-                            <label class="block text-xs text-[#2D7BFF] mb-1" for="name_view">Nama</label>
-                            <input id="name_view" type="text" value="{{ auth()->user()->name }}" readonly
-                                class="w-full h-10 rounded-xl bg-white border-2 border-[#2D7BFF] px-4 text-base outline-none">
+                        <div class="mt-4 space-y-2.5">
+                            <div>
+                                <label class="block text-xs text-[#2D7BFF] mb-1" for="name_view">Nama Lengkap</label>
+                                <input id="name_view" type="text" value="{{ auth()->user()->name }}" readonly
+                                    class="w-full h-10 rounded-xl bg-white border-2 border-[#2D7BFF] px-4 text-base outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-[#2D7BFF] mb-1" for="no_absen_view">Nomor Absen</label>
+                                <input id="no_absen_view" type="text" value="{{ auth()->user()->no_absen ?? '-' }}" readonly
+                                    class="w-full h-10 rounded-xl bg-white border-2 border-[#2D7BFF] px-4 text-base outline-none">
+                            </div>
                         </div>
                     </div>
 
@@ -68,10 +75,17 @@
                                 class="w-[220px] md:w-[260px] rounded-2xl bg-white p-5 border-4 border-white shadow-[0_10px_0_rgba(0,0,0,0.12)] transition-all duration-300 ease-out">
                                 <img src="{{ asset('assets/co.png') }}" alt="Avatar Cowok" class="w-full h-auto">
 
-                                <div class="mt-4">
-                                    <label class="block text-xs text-[#2D7BFF] mb-1" for="name_co">Nama</label>
-                                    <input id="name_co" type="text" value="{{ old('name', auth()->user()->name) }}"
-                                        class="w-full h-10 rounded-xl bg-white border-2 border-[#2D7BFF] px-4 text-base outline-none focus:ring-2 focus:ring-[#2D7BFF]/30">
+                                <div class="mt-4 space-y-2">
+                                    <div>
+                                        <label class="block text-xs text-[#2D7BFF] mb-1" for="name_co">Nama</label>
+                                        <input id="name_co" type="text" value="{{ old('name', auth()->user()->name) }}"
+                                            class="w-full h-10 rounded-xl bg-white border-2 border-[#2D7BFF] px-4 text-base outline-none focus:ring-2 focus:ring-[#2D7BFF]/30">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs text-[#2D7BFF] mb-1" for="no_absen_co">No. Absen</label>
+                                        <input id="no_absen_co" type="text" value="{{ old('no_absen', auth()->user()->no_absen) }}"
+                                            class="w-full h-10 rounded-xl bg-white border-2 border-[#2D7BFF] px-4 text-base outline-none focus:ring-2 focus:ring-[#2D7BFF]/30">
+                                    </div>
                                 </div>
                             </div>
 
@@ -79,10 +93,17 @@
                                 class="w-[220px] md:w-[260px] rounded-2xl bg-white p-5 border-4 border-white shadow-[0_10px_0_rgba(0,0,0,0.12)] transition-all duration-300 ease-out">
                                 <img src="{{ asset('assets/ce.png') }}" alt="Avatar Cewek" class="w-full h-auto">
 
-                                <div class="mt-4">
-                                    <label class="block text-xs text-[#2D7BFF] mb-1" for="name_ce">Nama</label>
-                                    <input id="name_ce" type="text" value="{{ old('name', auth()->user()->name) }}"
-                                        class="w-full h-10 rounded-xl bg-white border-2 border-[#2D7BFF] px-4 text-base outline-none focus:ring-2 focus:ring-[#2D7BFF]/30">
+                                <div class="mt-4 space-y-2">
+                                    <div>
+                                        <label class="block text-xs text-[#2D7BFF] mb-1" for="name_ce">Nama</label>
+                                        <input id="name_ce" type="text" value="{{ old('name', auth()->user()->name) }}"
+                                            class="w-full h-10 rounded-xl bg-white border-2 border-[#2D7BFF] px-4 text-base outline-none focus:ring-2 focus:ring-[#2D7BFF]/30">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs text-[#2D7BFF] mb-1" for="no_absen_ce">No. Absen</label>
+                                        <input id="no_absen_ce" type="text" value="{{ old('no_absen', auth()->user()->no_absen) }}"
+                                            class="w-full h-10 rounded-xl bg-white border-2 border-[#2D7BFF] px-4 text-base outline-none focus:ring-2 focus:ring-[#2D7BFF]/30">
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -110,6 +131,9 @@
                         const nameCo = document.getElementById('name_co');
                         const nameCe = document.getElementById('name_ce');
 
+                        const noAbsenCo = document.getElementById('no_absen_co');
+                        const noAbsenCe = document.getElementById('no_absen_ce');
+
                         const applyCardState = (active) => {
                             const activeClasses = ['scale-100', 'opacity-100', 'grayscale-0'];
                             const inactiveClasses = ['scale-90', 'opacity-60', 'grayscale', 'brightness-90'];
@@ -125,20 +149,24 @@
                                 cardCo.classList.add(...inactiveClasses);
                             }
 
-                            const currentValue = nameCo.value;
-                            nameCo.value = currentValue;
-                            nameCe.value = currentValue;
+                            const currentName = nameCo ? nameCo.value : '';
+                            if (nameCo) nameCo.value = currentName;
+                            if (nameCe) nameCe.value = currentName;
+
+                            const currentAbsen = noAbsenCo ? noAbsenCo.value : '';
+                            if (noAbsenCo) noAbsenCo.value = currentAbsen;
+                            if (noAbsenCe) noAbsenCe.value = currentAbsen;
 
                             if (active === 'co') {
-                                nameCo.name = 'name';
-                                nameCo.disabled = false;
-                                nameCe.removeAttribute('name');
-                                nameCe.disabled = true;
+                                if (nameCo) { nameCo.name = 'name'; nameCo.disabled = false; }
+                                if (nameCe) { nameCe.removeAttribute('name'); nameCe.disabled = true; }
+                                if (noAbsenCo) { noAbsenCo.name = 'no_absen'; noAbsenCo.disabled = false; }
+                                if (noAbsenCe) { noAbsenCe.removeAttribute('name'); noAbsenCe.disabled = true; }
                             } else {
-                                nameCe.name = 'name';
-                                nameCe.disabled = false;
-                                nameCo.removeAttribute('name');
-                                nameCo.disabled = true;
+                                if (nameCe) { nameCe.name = 'name'; nameCe.disabled = false; }
+                                if (nameCo) { nameCo.removeAttribute('name'); nameCo.disabled = true; }
+                                if (noAbsenCe) { noAbsenCe.name = 'no_absen'; noAbsenCe.disabled = false; }
+                                if (noAbsenCo) { noAbsenCo.removeAttribute('name'); noAbsenCo.disabled = true; }
                             }
                         };
 
@@ -147,12 +175,20 @@
                             applyCardState(value);
                         };
 
-                        nameCo.addEventListener('input', () => {
-                            if (avatarValue.value === 'co') nameCe.value = nameCo.value;
+                        if (nameCo) nameCo.addEventListener('input', () => {
+                            if (nameCe) nameCe.value = nameCo.value;
                         });
 
-                        nameCe.addEventListener('input', () => {
-                            if (avatarValue.value === 'ce') nameCo.value = nameCe.value;
+                        if (nameCe) nameCe.addEventListener('input', () => {
+                            if (nameCo) nameCo.value = nameCe.value;
+                        });
+
+                        if (noAbsenCo) noAbsenCo.addEventListener('input', () => {
+                            if (noAbsenCe) noAbsenCe.value = noAbsenCo.value;
+                        });
+
+                        if (noAbsenCe) noAbsenCe.addEventListener('input', () => {
+                            if (noAbsenCo) noAbsenCo.value = noAbsenCe.value;
                         });
 
                         prevBtn.addEventListener('click', () => {

@@ -49,7 +49,7 @@
 
                 <!-- Top Left Subtitle -->
                 <div class="absolute top-4 left-4 md:top-6 md:left-6 z-20 hidden sm:flex items-center gap-2 bg-white/85 px-4 py-1.5 rounded-full border border-black/10 shadow">
-                    <span class="text-xs md:text-sm text-slate-800 font-['Plus_Jakarta_Sans'] font-bold">🚀 Pilih Bagian Pembelajaran:</span>
+                    <span class="text-xs md:text-sm text-slate-800 font-['Plus_Jakarta_Sans'] font-bold">Pilih Bagian Pembelajaran:</span>
                 </div>
 
                 <!-- Main Content: 3 Sections Grid -->
@@ -63,7 +63,6 @@
                                     <span class="px-3 py-1 rounded-full bg-[#FFA24A] text-white text-xs font-['Plus_Jakarta_Sans'] font-extrabold uppercase tracking-wider shadow-sm">
                                         Bagian 1
                                     </span>
-                                    <span class="text-2xl md:text-3xl">💰</span>
                                 </div>
 
                                 <h2 class="text-lg md:text-xl text-[#0077B6] leading-tight mb-2">
@@ -77,7 +76,7 @@
 
                             <button type="button" onclick="openSectionModal(1)" data-sfx="hover"
                                 class="w-full rounded-2xl bg-gradient-to-b from-[#00A3FF] to-[#0077B6] py-2.5 px-4 text-white text-xs md:text-sm tracking-wide shadow-[0_4px_0_rgba(0,0,0,0.15)] hover:brightness-110 active:translate-y-[2px] active:shadow-none transition-all">
-                                Buka Bagian 1 ✨
+                                Buka Bagian 1
                             </button>
                         </div>
 
@@ -88,7 +87,6 @@
                                     <span class="px-3 py-1 rounded-full bg-[#2D7BFF] text-white text-xs font-['Plus_Jakarta_Sans'] font-extrabold uppercase tracking-wider shadow-sm">
                                         Bagian 2
                                     </span>
-                                    <span class="text-2xl md:text-3xl">📊</span>
                                 </div>
 
                                 <h2 class="text-lg md:text-xl text-[#1E3A8A] leading-tight mb-2">
@@ -102,7 +100,7 @@
 
                             <button type="button" onclick="openSectionModal(2)" data-sfx="hover"
                                 class="w-full rounded-2xl bg-gradient-to-b from-[#2D7BFF] to-[#1E3A8A] py-2.5 px-4 text-white text-xs md:text-sm tracking-wide shadow-[0_4px_0_rgba(0,0,0,0.15)] hover:brightness-110 active:translate-y-[2px] active:shadow-none transition-all">
-                                Buka Bagian 2 📝
+                                Buka Bagian 2
                             </button>
                         </div>
 
@@ -113,7 +111,6 @@
                                     <span class="px-3 py-1 rounded-full bg-[#43A047] text-white text-xs font-['Plus_Jakarta_Sans'] font-extrabold uppercase tracking-wider shadow-sm">
                                         Bagian 3
                                     </span>
-                                    <span class="text-2xl md:text-3xl">🚀</span>
                                 </div>
 
                                 <h2 class="text-lg md:text-xl text-[#1B5E20] leading-tight mb-2">
@@ -127,7 +124,7 @@
 
                             <button type="button" onclick="openSectionModal(3)" data-sfx="hover"
                                 class="w-full rounded-2xl bg-gradient-to-b from-[#43A047] to-[#2E7D32] py-2.5 px-4 text-white text-xs md:text-sm tracking-wide shadow-[0_4px_0_rgba(0,0,0,0.15)] hover:brightness-110 active:translate-y-[2px] active:shadow-none transition-all">
-                                Buka Bagian 3 📈
+                                Buka Bagian 3
                             </button>
                         </div>
 
@@ -149,8 +146,10 @@
             <div class="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-3xl bg-white border-4 border-[#2D7BFF] p-6 md:p-8 shadow-2xl font-['Plus_Jakarta_Sans']">
                 
                 <!-- Close Button -->
-                <button type="button" onclick="closeSectionModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700 font-bold transition-transform active:scale-90">
-                    ✕
+                <button type="button" onclick="closeSectionModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700 font-bold transition-transform active:scale-90" title="Tutup">
+                    <svg class="w-5 h-5 text-slate-700 stroke-[2.5]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
                 </button>
 
                 <div id="modalContent"></div>
@@ -166,7 +165,7 @@
         <script>
             const sectionData = {
                 1: {
-                    title: "Bagian 1: Menghubungkan Bisnis & Cara Mendapatkan Uang 💰",
+                    title: "Bagian 1: Menghubungkan Bisnis & Cara Mendapatkan Uang",
                     badge: "Modul 1: Aliran Pendapatan",
                     badgeColor: "bg-[#FFA24A]",
                     content: `
@@ -176,7 +175,7 @@
                             </p>
 
                             <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4 space-y-2">
-                                <h4 class="font-bold text-amber-900 text-sm md:text-base">📌 Konsep Kunci:</h4>
+                                <h4 class="font-bold text-amber-900 text-sm md:text-base">Konsep Kunci:</h4>
                                 <ul class="list-disc list-inside text-xs md:text-sm text-slate-700 space-y-1.5 leading-relaxed">
                                     <li><strong>Produk atau Jasa:</strong> Apa yang kamu tawarkan? (Contoh: makanan lezat, kerajinan tangan, atau jasa cuci sepatu).</li>
                                     <li><strong>Nilai Tambah:</strong> Kenapa orang mau membeli darimu dibandingkan tempat lain? (Kualitas lebih baik, lebih cepat, atau ramah).</li>
@@ -185,7 +184,7 @@
                             </div>
 
                             <div class="rounded-2xl bg-sky-50 border border-sky-200 p-4">
-                                <h4 class="font-bold text-sky-900 text-sm mb-1">💡 Tips Pengusaha Cilik:</h4>
+                                <h4 class="font-bold text-sky-900 text-sm mb-1">Tips Pengusaha Cilik:</h4>
                                 <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
                                     "Selalu dengarkan apa yang disukai dan dibutuhkan oleh pembelimu. Pembeli yang puas akan selalu kembali dan mengajak teman-temannya!"
                                 </p>
@@ -194,7 +193,7 @@
                     `
                 },
                 2: {
-                    title: "Bagian 2: Menganalisis Rencana Pengeluaran & Tabungan Darurat 📊",
+                    title: "Bagian 2: Menganalisis Rencana Pengeluaran & Tabungan Darurat",
                     badge: "Modul 2: Manajemen Keuangan",
                     badgeColor: "bg-[#2D7BFF]",
                     content: `
@@ -204,7 +203,7 @@
                             </p>
 
                             <div class="rounded-2xl bg-blue-50 border border-blue-200 p-4 space-y-2">
-                                <h4 class="font-bold text-blue-900 text-sm md:text-base">📌 2 Langkah Wajib Pengusaha:</h4>
+                                <h4 class="font-bold text-blue-900 text-sm md:text-base">2 Langkah Wajib Pengusaha:</h4>
                                 <div class="space-y-3 text-xs md:text-sm text-slate-700">
                                     <div>
                                         <strong>1. Memisahkan Kebutuhan vs Keinginan:</strong>
@@ -218,7 +217,7 @@
                             </div>
 
                             <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4">
-                                <h4 class="font-bold text-emerald-900 text-sm mb-1">🎯 Rumus Sederhana Keuangan:</h4>
+                                <h4 class="font-bold text-emerald-900 text-sm mb-1">Rumus Sederhana Keuangan:</h4>
                                 <p class="text-xs md:text-sm text-slate-700 font-semibold">
                                     Keuntungan Bersih = Pendapatan Penjualan - Seluruh Pengeluaran Operasional.
                                 </p>
@@ -227,7 +226,7 @@
                     `
                 },
                 3: {
-                    title: "Bagian 3: Keputusan Investasi & Untung Masa Depan 🚀",
+                    title: "Bagian 3: Keputusan Investasi & Untung Masa Depan",
                     badge: "Modul 3: Pertumbuhan Bisnis",
                     badgeColor: "bg-[#43A047]",
                     content: `
@@ -237,7 +236,7 @@
                             </p>
 
                             <div class="rounded-2xl bg-green-50 border border-green-200 p-4 space-y-2">
-                                <h4 class="font-bold text-green-900 text-sm md:text-base">📌 Cara Menilai Keputusan Investasi:</h4>
+                                <h4 class="font-bold text-green-900 text-sm md:text-base">Cara Menilai Keputusan Investasi:</h4>
                                 <ul class="list-disc list-inside text-xs md:text-sm text-slate-700 space-y-1.5 leading-relaxed">
                                     <li><strong>Peningkatan Kapasitas:</strong> Apakah membeli mixer otomatis bisa membuatmu memproduksi 5x lebih banyak kue dalam waktu sama?</li>
                                     <li><strong>Efisiensi Waktu & Biaya:</strong> Apakah alat baru bisa menghemat tenaga dan bahan baku yang terbuang?</li>
@@ -246,7 +245,7 @@
                             </div>
 
                             <div class="rounded-2xl bg-purple-50 border border-purple-200 p-4">
-                                <h4 class="font-bold text-purple-900 text-sm mb-1">🏆 Jiwa Pengusaha Tangguh:</h4>
+                                <h4 class="font-bold text-purple-900 text-sm mb-1">Jiwa Pengusaha Tangguh:</h4>
                                 <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
                                     "Investasi terbaik bukan hanya pada barang, tetapi juga pada ilmu dan keterampilanmu dalam memimpin usaha!"
                                 </p>

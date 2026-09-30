@@ -248,7 +248,7 @@
                         <!-- White Speech Bubble Box -->
                         <div class="bg-white rounded-[18px] sm:rounded-[22px] md:rounded-[28px] px-3 sm:px-4 md:px-5 py-2 sm:py-3 md:py-3.5 text-left shadow-sm">
                             <p class="text-[#785135] text-[11px] sm:text-xs md:text-sm lg:text-base xl:text-lg font-['Jua'] leading-snug sm:leading-relaxed tracking-wide">
-                                Halo {{ auth()->user()->name ?? 'Teman' }}! Selamat datang di SABI! Yuk, belajar jadi pengusaha hebat dengan cara yang asyik 
+                                Halo <span id="greetingUserName">{{ auth()->user()->name ?? 'Teman' }}</span>! Selamat datang di SABI! Yuk, belajar jadi pengusaha hebat dengan cara yang asyik 
                             </p>
                         </div>
 
@@ -305,26 +305,365 @@
 
                 </div>
 
-                <script>
-                    function handleExitWeb() {
-                        if (confirm("Apakah kamu yakin ingin keluar dari SABI?")) {
-                            try {
-                                window.close();
-                            } catch (e) {}
-                            const logoutForm = document.querySelector('form[action*="logout"]');
-                            if (logoutForm) {
-                                logoutForm.submit();
-                            } else {
-                                window.location.href = "{{ url('/') }}";
-                            }
-                        }
-                    }
-                </script>
+                <form id="globalLogoutForm" method="POST" action="{{ route('logout') }}" class="hidden">
+                    @csrf
+                </form>
 
                 <!-- ============================================================
-                     6. PENGATURAN SUARA (KOMPONEN RESILIEN)
+                     6. PENGATURAN SUARA & PROFIL (KOMPONEN TOP RIGHT)
                      ============================================================ -->
-                <x-sound-settings />
+                <x-sound-settings :showProfile="true" />
+
+                <!-- ============================================================
+                     7. POP-UP MODAL KONFIRMASI KELUAR (THEME PAPAN KAYU SABI)
+                     ============================================================ -->
+                <div id="exitModal" 
+                     class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm opacity-0 pointer-events-none transition-all duration-300 font-['Jua'] select-none">
+                    
+                    <!-- Backdrop -->
+                    <div class="absolute inset-0" onclick="closeExitModal()"></div>
+
+                    <!-- Modal Box Papan Kayu -->
+                    <div id="exitBox" 
+                         class="relative z-10 w-full max-w-[420px] transform scale-90 transition-all duration-300 rounded-3xl border-4 border-[#3D1804] px-6 py-6 shadow-[0_20px_40px_rgba(0,0,0,0.5),0_8px_0_#280E02,inset_0_2px_0_rgba(255,255,255,0.25),inset_0_-3px_0_rgba(0,0,0,0.35)]"
+                         style="background: linear-gradient(180deg, #9E531F 0%, #7E3E11 25%, #9E531F 30%, #6E330C 65%, #8A4416 70%, #522204 100%);">
+                        
+                        <!-- 4 Baut Sudut -->
+                        <div class="absolute top-3 left-3 w-4 h-4 rounded-full bg-gradient-to-br from-[#E6BC7E] to-[#6A3F14] border border-[#3E1A04] shadow-inner flex items-center justify-center text-[10px] text-[#3E1A04] font-black select-none pointer-events-none"></div>
+                        <div class="absolute top-3 right-3 w-4 h-4 rounded-full bg-gradient-to-br from-[#E6BC7E] to-[#6A3F14] border border-[#3E1A04] shadow-inner flex items-center justify-center text-[10px] text-[#3E1A04] font-black select-none pointer-events-none"></div>
+                        <div class="absolute bottom-3 left-3 w-4 h-4 rounded-full bg-gradient-to-br from-[#E6BC7E] to-[#6A3F14] border border-[#3E1A04] shadow-inner flex items-center justify-center text-[10px] text-[#3E1A04] font-black select-none pointer-events-none"></div>
+                        <div class="absolute bottom-3 right-3 w-4 h-4 rounded-full bg-gradient-to-br from-[#E6BC7E] to-[#6A3F14] border border-[#3E1A04] shadow-inner flex items-center justify-center text-[10px] text-[#3E1A04] font-black select-none pointer-events-none"></div>
+
+                        <!-- Tombol Tutup (X) -->
+                        <button type="button" 
+                                onclick="closeExitModal()" 
+                                class="absolute -top-3.5 -right-3.5 w-10 h-10 rounded-full bg-gradient-to-b from-[#EF4444] to-[#B91C1C] hover:from-[#F87171] hover:to-[#DC2626] text-white font-bold text-lg flex items-center justify-center border-2 border-white shadow-[0_4px_8px_rgba(0,0,0,0.3)] transition-transform hover:scale-110 active:scale-95 cursor-pointer z-20"
+                                title="Tutup">
+                            <svg class="w-5 h-5 text-white stroke-[2.8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                        </button>
+
+                        <!-- Header Modal -->
+                        <div class="text-center mb-3.5 pt-1">
+                            <h2 class="text-2xl sm:text-3xl font-bold text-[#FFF2A6] tracking-wide" 
+                                style="text-shadow: 2px 2px 0 #3D1804, -2px -2px 0 #3D1804, 2px -2px 0 #3D1804, -2px 2px 0 #3D1804, 0 4px 6px rgba(0,0,0,0.4);">
+                                Konfirmasi Keluar
+                            </h2>
+                            <p class="text-xs text-[#FFE8A3] font-medium mt-1">
+                                Apakah kamu yakin ingin keluar dari petualangan SABI?
+                            </p>
+                        </div>
+
+                        <!-- Kartu Perkamen Dalam -->
+                        <div class="rounded-2xl border-3 border-[#612A07] bg-gradient-to-b from-[#FFFDF0] to-[#FCEEC7] p-4 sm:p-5 shadow-[inset_0_2px_4px_rgba(0,0,0,0.15)] text-center space-y-4">
+                            <p class="text-xs sm:text-sm text-[#785135] font-semibold leading-relaxed font-['Plus_Jakarta_Sans']">
+                                Progres dan catatan belajarmu telah tersimpan. Kamu dapat kembali melanjutkan belajar kapan saja!
+                            </p>
+
+                            <div class="flex flex-col sm:flex-row items-center gap-2.5 pt-1">
+                                <!-- Tombol Batal / Lanjut Belajar -->
+                                <button type="button" 
+                                        onclick="closeExitModal()" 
+                                        data-sfx="click"
+                                        class="w-full flex-1 rounded-full border-3 border-white/90 bg-gradient-to-b from-[#4ADE80] via-[#22C55E] to-[#15803D] py-2.5 text-white font-bold text-sm sm:text-base tracking-wide shadow-[0_5px_0_#0F5128] hover:brightness-110 active:translate-y-[2px] active:shadow-[0_2px_0_#0F5128] transition-all cursor-pointer font-['Jua']">
+                                    Lanjut Belajar
+                                </button>
+
+                                <!-- Tombol Ya, Keluar -->
+                                <button type="button" 
+                                        onclick="confirmExitAction()" 
+                                        data-sfx="click"
+                                        class="w-full sm:w-auto px-6 rounded-full border-3 border-white/90 bg-gradient-to-b from-[#EF4444] via-[#DC2626] to-[#B91C1C] py-2.5 text-white font-bold text-sm sm:text-base tracking-wide shadow-[0_5px_0_#7F1D1D] hover:brightness-110 active:translate-y-[2px] active:shadow-[0_2px_0_#7F1D1D] transition-all cursor-pointer font-['Jua']">
+                                    Ya, Keluar
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- ============================================================
+                     8. POP-UP MODAL IDENTITAS USER (THEME PAPAN KAYU)
+                     ============================================================ -->
+                <div id="profileModal" 
+                     class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm opacity-0 pointer-events-none transition-all duration-300 font-['Jua'] select-none">
+                    
+                    <!-- Backdrop -->
+                    <div class="absolute inset-0" onclick="closeProfileModal()"></div>
+
+                    <!-- Modal Box Papan Kayu -->
+                    <div id="profileBox" 
+                         class="relative z-10 w-full max-w-[430px] transform scale-90 transition-all duration-300 rounded-3xl border-4 border-[#3D1804] px-6 py-6 shadow-[0_20px_40px_rgba(0,0,0,0.5),0_8px_0_#280E02,inset_0_2px_0_rgba(255,255,255,0.25),inset_0_-3px_0_rgba(0,0,0,0.35)]"
+                         style="background: linear-gradient(180deg, #9E531F 0%, #7E3E11 25%, #9E531F 30%, #6E330C 65%, #8A4416 70%, #522204 100%);">
+                        
+                        <!-- 4 Baut Sudut -->
+                        <div class="absolute top-3 left-3 w-4 h-4 rounded-full bg-gradient-to-br from-[#E6BC7E] to-[#6A3F14] border border-[#3E1A04] shadow-inner flex items-center justify-center text-[10px] text-[#3E1A04] font-black select-none pointer-events-none"></div>
+                        <div class="absolute top-3 right-3 w-4 h-4 rounded-full bg-gradient-to-br from-[#E6BC7E] to-[#6A3F14] border border-[#3E1A04] shadow-inner flex items-center justify-center text-[10px] text-[#3E1A04] font-black select-none pointer-events-none"></div>
+                        <div class="absolute bottom-3 left-3 w-4 h-4 rounded-full bg-gradient-to-br from-[#E6BC7E] to-[#6A3F14] border border-[#3E1A04] shadow-inner flex items-center justify-center text-[10px] text-[#3E1A04] font-black select-none pointer-events-none"></div>
+                        <div class="absolute bottom-3 right-3 w-4 h-4 rounded-full bg-gradient-to-br from-[#E6BC7E] to-[#6A3F14] border border-[#3E1A04] shadow-inner flex items-center justify-center text-[10px] text-[#3E1A04] font-black select-none pointer-events-none"></div>
+
+                        <!-- Tombol Tutup (X) -->
+                        <button type="button" 
+                                onclick="closeProfileModal()" 
+                                class="absolute -top-3.5 -right-3.5 w-10 h-10 rounded-full bg-gradient-to-b from-[#EF4444] to-[#B91C1C] hover:from-[#F87171] hover:to-[#DC2626] text-white font-bold text-lg flex items-center justify-center border-2 border-white shadow-[0_4px_8px_rgba(0,0,0,0.3)] transition-transform hover:scale-110 active:scale-95 cursor-pointer z-20"
+                                title="Tutup">
+                            <svg class="w-5 h-5 text-white stroke-[2.8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                        </button>
+
+                        <!-- Header Modal -->
+                        <div class="text-center mb-3">
+                            <div class="w-14 h-14 mx-auto mb-1.5 flex items-center justify-center">
+                                <img src="{{ asset('assets/profile_button.webp') }}" alt="Profil" class="w-full h-full object-contain drop-shadow-md">
+                            </div>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-[#FFF2A6] tracking-wide" 
+                                style="text-shadow: 2px 2px 0 #3D1804, -2px -2px 0 #3D1804, 2px -2px 0 #3D1804, -2px 2px 0 #3D1804, 0 4px 6px rgba(0,0,0,0.4);">
+                                Identitas Pengusaha
+                            </h2>
+                            <p class="text-xs text-[#FFE8A3] font-medium mt-0.5">
+                                Periksa atau ubah data identitas belajarmu
+                            </p>
+                        </div>
+
+                        <!-- Kartu Perkamen Dalam -->
+                        <div class="rounded-2xl border-3 border-[#612A07] bg-gradient-to-b from-[#FFFDF0] to-[#FCEEC7] p-4 sm:p-5 shadow-[inset_0_2px_4px_rgba(0,0,0,0.15)] space-y-3.5">
+                            
+                            <!-- Form Edit Profil -->
+                            <form id="profileForm" onsubmit="handleProfileSubmit(event)" class="space-y-3">
+                                @csrf
+
+                                <!-- Input Nama Lengkap -->
+                                <div>
+                                    <label class="block text-xs sm:text-sm font-bold text-[#6D360B] mb-1 text-left" for="popup_profile_name">
+                                        Nama Lengkap
+                                    </label>
+                                    <input id="popup_profile_name" 
+                                           name="name" 
+                                           type="text" 
+                                           value="{{ auth()->user()->name ?? '' }}" 
+                                           required 
+                                           autocomplete="name"
+                                           placeholder="Contoh: Budi Santoso"
+                                           class="w-full h-11 rounded-xl bg-white border-2 border-[#A85D25] px-3.5 text-amber-950 text-sm sm:text-base font-semibold outline-none focus:ring-4 focus:ring-[#E68A2E]/35 focus:border-[#7A3408] shadow-inner font-['Jua']">
+                                </div>
+
+                                <!-- Input Nomor Absen -->
+                                <div>
+                                    <label class="block text-xs sm:text-sm font-bold text-[#6D360B] mb-1 text-left" for="popup_profile_no_absen">
+                                        Nomor Absen
+                                    </label>
+                                    <input id="popup_profile_no_absen" 
+                                           name="no_absen" 
+                                           type="text" 
+                                           value="{{ auth()->user()->no_absen ?? '' }}" 
+                                           autocomplete="off"
+                                           placeholder="Contoh: 12"
+                                           class="w-full h-11 rounded-xl bg-white border-2 border-[#A85D25] px-3.5 text-amber-950 text-sm sm:text-base font-semibold outline-none focus:ring-4 focus:ring-[#E68A2E]/35 focus:border-[#7A3408] shadow-inner font-['Jua']">
+                                </div>
+
+                                <!-- Pesan Notifikasi Sukses / Error -->
+                                <div id="profileAlert" class="hidden rounded-xl p-2.5 text-center text-xs font-bold font-['Plus_Jakarta_Sans'] transition-all"></div>
+
+                                <!-- Tombol Simpan Perubahan -->
+                                <div class="pt-1">
+                                    <button id="profileSubmitBtn" 
+                                            type="submit" 
+                                            data-sfx="click"
+                                            class="w-full rounded-full border-3 border-white/90 bg-gradient-to-b from-[#4ADE80] via-[#22C55E] to-[#15803D] py-2.5 text-white font-bold text-base sm:text-lg tracking-wide shadow-[0_5px_0_#0F5128] hover:brightness-110 active:translate-y-[2px] active:shadow-[0_2px_0_#0F5128] transition-all flex items-center justify-center gap-2 cursor-pointer font-['Jua']">
+                                        <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                                            <polyline points="20 6 9 17 4 12"></polyline>
+                                        </svg>
+                                        <span id="profileSubmitText">Simpan Identitas</span>
+                                    </button>
+                                </div>
+                            </form>
+
+                            <!-- Catatan Bantuan & Tombol Ganti Akun -->
+                            <div class="pt-1 border-t border-[#E6BC7E]/60 flex items-center justify-between text-[11px] text-[#8A4416]">
+                                <span>Progres otomatis terhubung</span>
+                                <button type="button" onclick="handleExitWeb()" class="font-bold underline hover:text-[#522204] cursor-pointer">
+                                    Keluar / Ganti Akun
+                                </button>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+
+                <script>
+                    window.handleExitWeb = function() {
+                        openExitModal();
+                    };
+
+                    window.openExitModal = function() {
+                        var modal = document.getElementById('exitModal');
+                        var box = document.getElementById('exitBox');
+                        if (modal) {
+                            modal.classList.remove('opacity-0', 'pointer-events-none');
+                            modal.classList.add('opacity-100', 'pointer-events-auto');
+                            if (box) {
+                                box.classList.remove('scale-90');
+                                box.classList.add('scale-100');
+                            }
+                        }
+                    };
+
+                    window.closeExitModal = function() {
+                        var modal = document.getElementById('exitModal');
+                        var box = document.getElementById('exitBox');
+                        if (modal) {
+                            modal.classList.remove('opacity-100', 'pointer-events-auto');
+                            modal.classList.add('opacity-0', 'pointer-events-none');
+                            if (box) {
+                                box.classList.remove('scale-100');
+                                box.classList.add('scale-90');
+                            }
+                        }
+                    };
+
+                    window.confirmExitAction = function() {
+                        try {
+                            window.close();
+                        } catch (e) {}
+                        const logoutForm = document.getElementById('globalLogoutForm') || document.querySelector('form[action*="logout"]');
+                        if (logoutForm) {
+                            logoutForm.submit();
+                        } else {
+                            window.location.href = "{{ url('/') }}";
+                        }
+                    };
+
+                    window.openProfileModal = function() {
+                        var modal = document.getElementById('profileModal');
+                        var box = document.getElementById('profileBox');
+                        var nameInput = document.getElementById('popup_profile_name');
+                        var alertBox = document.getElementById('profileAlert');
+
+                        if (alertBox) {
+                            alertBox.classList.add('hidden');
+                        }
+
+                        if (modal) {
+                            modal.classList.remove('opacity-0', 'pointer-events-none');
+                            modal.classList.add('opacity-100', 'pointer-events-auto');
+                            if (box) {
+                                box.classList.remove('scale-90');
+                                box.classList.add('scale-100');
+                            }
+                            setTimeout(function() {
+                                if (nameInput) nameInput.focus();
+                            }, 150);
+                        }
+                    };
+
+                    window.closeProfileModal = function() {
+                        var modal = document.getElementById('profileModal');
+                        var box = document.getElementById('profileBox');
+                        if (modal) {
+                            modal.classList.remove('opacity-100', 'pointer-events-auto');
+                            modal.classList.add('opacity-0', 'pointer-events-none');
+                            if (box) {
+                                box.classList.remove('scale-100');
+                                box.classList.add('scale-90');
+                            }
+                        }
+                    };
+
+                    window.handleProfileSubmit = function(e) {
+                        e.preventDefault();
+
+                        var form = document.getElementById('profileForm');
+                        var nameInput = document.getElementById('popup_profile_name');
+                        var noAbsenInput = document.getElementById('popup_profile_no_absen');
+                        var submitBtn = document.getElementById('profileSubmitBtn');
+                        var submitText = document.getElementById('profileSubmitText');
+                        var alertBox = document.getElementById('profileAlert');
+                        var greetingName = document.getElementById('greetingUserName');
+
+                        var newName = nameInput ? nameInput.value.trim() : '';
+                        var newNoAbsen = noAbsenInput ? noAbsenInput.value.trim() : '';
+
+                        if (!newName) {
+                            if (alertBox) {
+                                alertBox.className = 'rounded-xl p-2.5 text-center text-xs font-bold font-[\'Plus_Jakarta_Sans\'] bg-red-100 text-red-700 border border-red-300';
+                                alertBox.textContent = 'Nama lengkap tidak boleh kosong!';
+                                alertBox.classList.remove('hidden');
+                            }
+                            return;
+                        }
+
+                        if (submitBtn) submitBtn.disabled = true;
+                        if (submitText) submitText.textContent = 'Menyimpan...';
+
+                        var csrfToken = form ? (form.querySelector('input[name="_token"]') ? form.querySelector('input[name="_token"]').value : '') : '';
+
+                        fetch("{{ route('profile.update') }}", {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json",
+                                "Accept": "application/json",
+                                "X-CSRF-TOKEN": csrfToken
+                            },
+                            body: JSON.stringify({
+                                name: newName,
+                                no_absen: newNoAbsen
+                            })
+                        })
+                        .then(function(res) {
+                            return res.json().then(function(data) {
+                                return { ok: res.ok, status: res.status, data: data };
+                            }).catch(function() {
+                                return { ok: res.ok, status: res.status, data: {} };
+                            });
+                        })
+                        .then(function(result) {
+                            if (submitBtn) submitBtn.disabled = false;
+                            if (submitText) submitText.textContent = 'Simpan Identitas';
+
+                            var data = result.data;
+
+                            if (result.ok && data.success) {
+                                if (greetingName) {
+                                    greetingName.textContent = data.user.name;
+                                }
+                                if (alertBox) {
+                                    alertBox.className = 'rounded-xl p-2.5 text-center text-xs font-bold font-[\'Plus_Jakarta_Sans\'] bg-green-100 text-green-800 border border-green-300';
+                                    alertBox.textContent = 'Identitas berhasil diperbarui!';
+                                    alertBox.classList.remove('hidden');
+                                }
+                                setTimeout(function() {
+                                    closeProfileModal();
+                                }, 900);
+                            } else {
+                                if (alertBox) {
+                                    alertBox.className = 'rounded-xl p-2.5 text-center text-xs font-bold font-[\'Plus_Jakarta_Sans\'] bg-red-100 text-red-700 border border-red-300';
+                                    alertBox.textContent = data.message || (data.errors && data.errors.no_absen ? data.errors.no_absen[0] : 'Gagal menyimpan identitas.');
+                                    alertBox.classList.remove('hidden');
+                                }
+                            }
+                        })
+                        .catch(function(err) {
+                            if (submitBtn) submitBtn.disabled = false;
+                            if (submitText) submitText.textContent = 'Simpan Identitas';
+                            if (alertBox) {
+                                alertBox.className = 'rounded-xl p-2.5 text-center text-xs font-bold font-[\'Plus_Jakarta_Sans\'] bg-red-100 text-red-700 border border-red-300';
+                                alertBox.textContent = 'Terjadi kesalahan jaringan saat menyimpan.';
+                                alertBox.classList.remove('hidden');
+                            }
+                        });
+                    };
+
+                    // Close modals on Escape
+                    document.addEventListener('keydown', function(event) {
+                        if (event.key === 'Escape') {
+                            closeProfileModal();
+                            closeExitModal();
+                        }
+                    });
+                </script>
 
             </div>
         </div>

@@ -529,11 +529,11 @@
                 <div class="brush-mode-toggle">
                     <button type="button" id="btnBrushSolid" class="brush-mode-btn active solid" onclick="setBrushType('solid')">
                         <iconify-icon icon="lucide:layers" class="text-base"></iconify-icon>
-                        <span>🟩 Pijakan</span>
+                        <span> Pijakan</span>
                     </button>
                     <button type="button" id="btnBrushPassable" class="brush-mode-btn passable" onclick="setBrushType('empty')">
                         <iconify-icon icon="lucide:image" class="text-base"></iconify-icon>
-                        <span>🌫️ Latar</span>
+                        <span>️ Latar</span>
                     </button>
                 </div>
 
@@ -634,7 +634,7 @@
                         <div id="inspectorTileThumb" class="w-10 h-10 rounded-lg border border-slate-600 bg-cover bg-center"></div>
                         <div>
                             <div id="inspectorTileName" class="font-bold text-white text-sm">Dirt 1</div>
-                            <div id="inspectorBrushModeBadge" class="text-xs font-bold text-green-400">🟩 Mode: Solid (Pijakan)</div>
+                            <div id="inspectorBrushModeBadge" class="text-xs font-bold text-green-400"> Mode: Solid (Pijakan)</div>
                         </div>
                     </div>
                     <div class="text-[11px] text-slate-400 mt-1 leading-relaxed">
@@ -1132,10 +1132,10 @@
             const badge = document.getElementById('inspectorBrushModeBadge');
             if (state.brushType === 'solid') {
                 badge.className = 'text-xs font-bold text-green-400';
-                badge.textContent = '🟩 Mode: Solid (Pijakan)';
+                badge.textContent = ' Mode: Solid (Pijakan)';
             } else {
                 badge.className = 'text-xs font-bold text-slate-300';
-                badge.textContent = '🌫️ Mode: Passable (Latar)';
+                badge.textContent = '️ Mode: Passable (Latar)';
             }
         }
 
@@ -1840,7 +1840,7 @@
             ctx.fillStyle = 'rgba(250, 204, 21, 0.2)';
             ctx.fillRect(sp.x, sp.y, 70, 105);
             ctx.fillStyle = '#facc15'; ctx.font = `bold ${Math.max(10, 11)}px sans-serif`;
-            ctx.fillText('📍 PLAYER SPAWN', sp.x - 10, sp.y - 8);
+            ctx.fillText(' PLAYER SPAWN', sp.x - 10, sp.y - 8);
 
             // Draw Animated Coins (Pattern 1 -> 2 -> 3 -> 2 -> 1)
             const animIndex = Math.floor(Date.now() / 150) % coinSequence.length;
@@ -1887,7 +1887,7 @@
             ctx.fillStyle = '#ef4444';
             ctx.beginPath(); ctx.moveTo(f.x + 8, f.y); ctx.lineTo(f.x + 60, f.y + 25); ctx.lineTo(f.x + 8, f.y + 50); ctx.fill();
             ctx.fillStyle = '#ef4444'; ctx.font = 'bold 11px sans-serif';
-            ctx.fillText('🏁 FINISH', f.x - 5, f.y - 8);
+            ctx.fillText(' FINISH', f.x - 5, f.y - 8);
 
             // Draw Playtest Character
             if (state.isPlaytesting) {
@@ -2083,7 +2083,7 @@
             .then(res => {
                 if (res.status === 'success') {
                     state.currentLevelId = res.level.id;
-                    alert('🎉 Level berhasil disimpan!');
+                    alert('Level berhasil disimpan!');
                 }
             });
         });
