@@ -308,7 +308,7 @@
                                 <div class="w-full rounded-2xl overflow-hidden border-2 sm:border-3 border-[#D4A373]/70 shadow-[0_4px_12px_rgba(0,0,0,0.12)] bg-amber-50/50">
                                     <img src="{{ asset('assets/pantaikenjeran.webp') }}" 
                                          alt="Pantai Kenjeran Surabaya" 
-                                         class="w-full h-32 sm:h-40 md:h-48 lg:h-56 pendek:h-28 object-cover object-center select-none pointer-events-none hover:scale-105 transition-transform duration-300">
+                                         class="mx-auto block w-auto max-w-full h-auto max-h-[32dvh] pendek:max-h-[42dvh] object-contain select-none pointer-events-none hover:scale-105 transition-transform duration-300">
                                 </div>
 
                                 <p class="text-xs sm:text-sm md:text-base lg:text-lg font-medium leading-relaxed">

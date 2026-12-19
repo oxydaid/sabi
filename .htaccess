@@ -1,0 +1,15 @@
+# Untuk hosting yang document root-nya folder proyek, bukan public/.
+# Kalau document root sudah diarahkan ke public/, file ini tidak diperlukan.
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # File tersembunyi (.env, .git, dst.) tidak boleh dibuka, kecuali .well-known untuk sertifikat SSL.
+    RewriteRule (^|/)\.(?!well-known/) - [F,L]
+
+    # Semua permintaan masuk lewat public/; aturan Laravel di public/.htaccess meneruskannya ke index.php.
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+DirectoryIndex index.php
