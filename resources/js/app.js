@@ -111,59 +111,14 @@ function initAppLoader() {
         return;
     }
 
-    // List of all essential WebP assets and background audio to preload
-    const assetsToPreload = Array.isArray(window.__SABI_ALL_ASSETS) && window.__SABI_ALL_ASSETS.length > 0
-        ? window.__SABI_ALL_ASSETS
-        : [
-            '/assets/pantai.webp',
-            '/assets/sabi.webp',
-            '/assets/c_kerang.webp',
-            '/assets/c_menyapa.webp',
-            '/assets/c_ide.webp',
-            '/assets/c_berpikir.webp',
-            '/assets/c_jempol.webp',
-            '/assets/c_aksesoris.webp',
-            '/assets/pohon.webp',
-            '/assets/kapal.webp',
-            '/assets/mulai.webp',
-            '/assets/menubisnisku.webp',
-            '/assets/menupanduan.webp',
-            '/assets/menutentangmedia.webp',
-            '/assets/idebisnisku.webp',
-            '/assets/rencanakeuangan.webp',
-            '/assets/pengembanganbisnis.webp',
-            '/assets/mulaibisnisku_button.webp',
-            '/assets/panduan_button.webp',
-            '/assets/tentang_button.webp',
-            '/assets/pengaturan_button.webp',
-            '/assets/home_button.webp',
-            '/assets/left_button.webp',
-            '/assets/right_button.webp',
-            '/assets/exit_button.webp',
-            '/assets/IDE.webp',
-            '/assets/RENCANA.webp',
-            '/assets/PENGEMBANGAN.webp',
-            '/assets/TUJUAN.webp',
-            '/assets/CAPAIAN.webp',
-            '/assets/pengembang1.webp',
-            '/assets/pengembang2.webp',
-            '/assets/pengembang3.webp',
-            '/assets/gelang.webp',
-            '/assets/kalung.webp',
-            '/assets/ganci.webp',
-            '/assets/hiasan.webp',
-            '/assets/keranjang.webp',
-            '/assets/pantaikenjeran.webp',
-            '/assets/mesinrusakfix.webp',
-            '/assets/pesaing.webp'
-        ];
-
-    const routesToPrefetch = Array.isArray(window.__SABI_PREFETCH_ROUTES) ? window.__SABI_PREFETCH_ROUTES : [];
+    const assetsToPreload = window.__SABI_ASET_AWAL || [];
+    const asetLanjutan = window.__SABI_ASET_LANJUTAN || [];
+    const routesToPrefetch = window.__SABI_PREFETCH_ROUTES || [];
 
     window.__SABI_IMG_CACHE = window.__SABI_IMG_CACHE || [];
     window.__SABI_PAGE_CACHE = window.__SABI_PAGE_CACHE || new Map();
 
-    const totalCount = assetsToPreload.length + routesToPrefetch.length + 1; // +1 for fonts
+    const totalCount = assetsToPreload.length + 1; // +1 for fonts
     let loadedCount = 0;
 
     const updateProgress = () => {
@@ -201,20 +156,6 @@ function initAppLoader() {
         });
     };
 
-    const prefetchSingleRoute = (url) => {
-        return fetch(url, { headers: { 'X-Requested-With': 'XMLHttpRequest' } })
-            .then((res) => res.text())
-            .then((html) => {
-                window.__SABI_PAGE_CACHE.set(url, html);
-                updateProgress();
-                return true;
-            })
-            .catch(() => {
-                updateProgress();
-                return false;
-            });
-    };
-
     const loadFonts = () => {
         const fonts = document.fonts;
         if (!fonts || typeof fonts.ready?.then !== 'function') {
@@ -228,8 +169,13 @@ function initAppLoader() {
     };
 
     const imagePromises = assetsToPreload.map(loadSingleImage);
-    const routePromises = routesToPrefetch.map(prefetchSingleRoute);
-    const allLoaders = Promise.all([...imagePromises, ...routePromises, loadFonts()]);
+    const allLoaders = Promise.all([...imagePromises, loadFonts()]);
+
+    // Satu per satu supaya tidak berebut jaringan dengan halaman yang sedang dibuka siswa.
+    allLoaders.then(async () => {
+        for (const url of routesToPrefetch) await window.sabiRouter?.fetchPage(url).catch(() => {});
+        for (const url of asetLanjutan) await loadSingleImage(url);
+    });
 
     // Safety timeout: max wait 2.5 seconds
     const timeoutPromise = new Promise((resolve) => setTimeout(resolve, 2500));
@@ -644,8 +590,9 @@ function unlockOrientation() {
 async function requestFullscreen() {
     try {
         const el = document.documentElement;
-        if (el && typeof el.requestFullscreen === 'function') {
-            await el.requestFullscreen();
+        const masuk = el.requestFullscreen || el.webkitRequestFullscreen;
+        if (masuk) {
+            await masuk.call(el, { navigationUI: 'hide' });
             return true;
         }
     } catch {
@@ -654,7 +601,47 @@ async function requestFullscreen() {
 }
 
 function isFullscreen() {
-    return Boolean(document.fullscreenElement);
+    return Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+}
+
+// Browser hanya mengizinkan layar penuh dari sentuhan pengguna, jadi sentuhan mana pun dipakai,
+// termasuk setelah siswa tidak sengaja keluar dari layar penuh.
+function initLayarPenuhOtomatis() {
+    if (!window.matchMedia('(pointer: coarse)').matches) return;
+
+    document.addEventListener('click', async () => {
+        if (!document.querySelector('.landscape-force') || document.activeElement?.matches('input, textarea')) return;
+        if (!isFullscreen()) await requestFullscreen();
+        lockLandscape();
+    }, true);
+}
+
+function initPutarLayar() {
+    if (document.getElementById('putarLayar')) return;
+
+    const terpasang = window.matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches || navigator.standalone;
+    const iphone = /iPhone|iPod/.test(navigator.userAgent);
+    const otomatis = Boolean(document.documentElement.requestFullscreen && screen.orientation?.lock) && !iphone;
+
+    const layar = document.createElement('div');
+    layar.id = 'putarLayar';
+    layar.setAttribute('role', 'alertdialog');
+    layar.setAttribute('aria-labelledby', 'putarLayarJudul');
+    layar.className = "fixed inset-0 z-[20000] flex-col items-center justify-center gap-5 bg-[#BFE6FF] px-8 text-center text-[#6D360B] font-['Jua'] select-none";
+    layar.innerHTML = `
+        <svg class="hp w-28 h-28" viewBox="0 0 100 100" aria-hidden="true">
+            <rect x="28" y="8" width="44" height="84" rx="9" fill="#734220"/>
+            <rect x="33" y="17" width="34" height="62" rx="3" fill="#FFF8E7"/>
+            <path d="M33 62q9-7 17 0t17 0v14a3 3 0 0 1-3 3H36a3 3 0 0 1-3-3z" fill="#2D9CDB"/>
+            <circle cx="50" cy="85.5" r="3" fill="#FFE3A3"/>
+        </svg>
+        <h2 id="putarLayarJudul" class="text-3xl">Putar HP-mu ke samping</h2>
+        <p class="max-w-xs text-lg leading-snug">${otomatis
+            ? 'SABI dimainkan dengan layar mendatar.'
+            : 'SABI dimainkan dengan layar mendatar. Kalau layarnya tidak ikut berputar, matikan Kunci Rotasi dulu.'}</p>
+        ${otomatis ? '<button type="button" class="min-h-12 rounded-2xl bg-[#FFC53D] px-7 text-xl text-[#5C351B] active:scale-95">Putar sekarang</button>' : ''}
+        ${iphone && !terpasang ? '<p class="max-w-xs rounded-2xl bg-white px-4 py-3 text-base leading-snug">Mau layar penuh tanpa bar Safari? Ketuk tombol Bagikan, pilih <b>Tambah ke Layar Utama</b>, lalu buka SABI dari sana.</p>' : ''}`;
+    document.body.appendChild(layar);
 }
 
 function initFullscreenSetting() {
@@ -1140,8 +1127,6 @@ function initOklikSim() {
 }
 
 function initOrientationHandler() {
-    // CSS media query sudah menangani rotasi secara otomatis.
-    // Kita hanya perlu memastikan body tidak bisa di-scroll.
     document.body.style.overflow = 'hidden';
     document.documentElement.style.overflow = 'hidden';
 }
@@ -1216,7 +1201,7 @@ class SabiBgmManager {
             this.audio = document.createElement('audio');
             this.audio.id = 'sabiGlobalBgm';
             this.audio.loop = true;
-            this.audio.preload = 'auto';
+            this.audio.preload = 'none';
             if (document.body) {
                 document.body.appendChild(this.audio);
             } else if (document.documentElement) {
@@ -1436,7 +1421,29 @@ document.addEventListener('keydown', (e) => {
 // ============================================================
 // GLOBAL INITIALIZATION & SEAMLESS SPA PAGE NAVIGATION
 // ============================================================
+// Pemutar YouTube menghitung ukurannya sekali saat dimuat. Kalau kotaknya berubah sesudahnya
+// (layar penuh, bar browser hilang, halaman baru terbuka) video menciut di pojok kotak.
+const ukuranVideoSaatMuat = new WeakMap();
+function initVideoYoutube() {
+    document.querySelectorAll('.landscape-force iframe[src*="youtube"]').forEach((frame) => {
+        if (ukuranVideoSaatMuat.has(frame)) return;
+        ukuranVideoSaatMuat.set(frame, frame.offsetWidth);
+        let tunda;
+        new ResizeObserver(() => {
+            clearTimeout(tunda);
+            tunda = setTimeout(() => {
+                const lebar = frame.offsetWidth;
+                const awal = ukuranVideoSaatMuat.get(frame);
+                if (!lebar || (awal && Math.abs(lebar - awal) / awal < 0.08)) return;
+                ukuranVideoSaatMuat.set(frame, lebar);
+                frame.src = frame.src;
+            }, 600);
+        }).observe(frame);
+    });
+}
+
 function initAllPageFeatures() {
+    initVideoYoutube();
     initOrientationHandler();
     initAppLoader();
     initInstrumentCarousel();
@@ -1461,7 +1468,25 @@ class SabiSpaRouter {
     constructor() {
         this.isNavigating = false;
         this.pageCache = window.__SABI_PAGE_CACHE = window.__SABI_PAGE_CACHE || new Map();
+        this.versiData = 0;
+        this.kosongkanCacheSetelahKirim();
         this.initEventListeners();
+    }
+
+    // Jawaban baru mengubah isi menu dan halaman lain, jadi salinan lama tidak boleh dipakai lagi.
+    kosongkanCacheSetelahKirim() {
+        const fetchAsli = window.fetch.bind(window);
+        window.fetch = async (input, init) => {
+            const metode = (init?.method || input?.method || 'GET').toUpperCase();
+            try {
+                return await fetchAsli(input, init);
+            } finally {
+                if (metode !== 'GET') {
+                    this.versiData++;
+                    this.pageCache.clear();
+                }
+            }
+        };
     }
 
     initEventListeners() {
@@ -1498,10 +1523,7 @@ class SabiSpaRouter {
             try {
                 const targetUrl = new URL(href, window.location.origin);
                 if (targetUrl.origin === window.location.origin && !this.pageCache.has(targetUrl.href)) {
-                    fetch(targetUrl.href, { headers: { 'X-Requested-With': 'XMLHttpRequest' } })
-                        .then((res) => res.text())
-                        .then((html) => this.pageCache.set(targetUrl.href, html))
-                        .catch(() => {});
+                    this.fetchPage(targetUrl.href).catch(() => {});
                 }
             } catch (err) {}
         });
@@ -1541,6 +1563,25 @@ class SabiSpaRouter {
         });
     }
 
+    async fetchPage(url) {
+        const versi = this.versiData;
+        const response = await fetch(url, { headers: { 'X-Requested-With': 'XMLHttpRequest' } });
+        if (!response.ok) {
+            this.pageCache.delete(url);
+            throw Object.assign(new Error(`HTTP ${response.status}`), { status: response.status });
+        }
+
+        const html = await response.text();
+        // Hasil pengalihan (misalnya ke pop-up masuk) bukan isi url ini, jadi tidak disimpan.
+        if (versi !== this.versiData || response.redirected || (response.headers.get('Cache-Control') || '').includes('no-store')) {
+            this.pageCache.delete(url);
+        } else {
+            this.pageCache.set(url, html);
+        }
+
+        return { html, finalUrl: response.url || url, redirected: response.redirected };
+    }
+
     async submitForm(url, method, formData) {
         if (this.isNavigating) return;
         this.isNavigating = true;
@@ -1560,15 +1601,14 @@ class SabiSpaRouter {
             }
 
             const response = await fetch(url, options);
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
             const finalUrl = response.url || url;
             const htmlText = await response.text();
 
-            this.pageCache.set(url, htmlText);
-            this.pageCache.set(finalUrl, htmlText);
-
+            this.pageCache.clear();
             this.swapPageContent(htmlText, finalUrl, true);
         } catch (err) {
-            window.location.href = url;
+            window.location.href = '/?masuk=1';
         } finally {
             this.isNavigating = false;
         }
@@ -1581,30 +1621,20 @@ class SabiSpaRouter {
         try {
             // Check memory cache first for instant 0ms swap
             if (this.pageCache.has(url)) {
-                const cachedHtml = this.pageCache.get(url);
-                this.swapPageContent(cachedHtml, url, pushState);
-                this.isNavigating = false;
+                this.swapPageContent(this.pageCache.get(url), url, pushState);
 
-                // Re-fetch in background to update cache
-                fetch(url, { headers: { 'X-Requested-With': 'XMLHttpRequest' } })
-                    .then((res) => res.text())
-                    .then((freshHtml) => {
-                        this.pageCache.set(url, freshHtml);
+                this.fetchPage(url)
+                    .then((page) => {
+                        if (page.redirected) this.swapPageContent(page.html, page.finalUrl, true);
                     })
-                    .catch(() => {});
+                    .catch((err) => {
+                        if (err.status === 401) window.location.href = url;
+                    });
                 return;
             }
 
-            const response = await fetch(url, {
-                headers: { 'X-Requested-With': 'XMLHttpRequest' }
-            });
-            const finalUrl = response.url || url;
-            const htmlText = await response.text();
-
-            this.pageCache.set(url, htmlText);
-            this.pageCache.set(finalUrl, htmlText);
-
-            this.swapPageContent(htmlText, finalUrl, pushState);
+            const page = await this.fetchPage(url);
+            this.swapPageContent(page.html, page.finalUrl, pushState);
         } catch (err) {
             window.location.href = url;
         } finally {
@@ -1704,6 +1734,9 @@ function bootstrapSabiApp() {
     } catch (e) {
         console.warn('Router init error:', e);
     }
+
+    initPutarLayar();
+    initLayarPenuhOtomatis();
 
     try {
         initAllPageFeatures();

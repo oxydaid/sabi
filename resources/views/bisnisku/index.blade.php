@@ -72,6 +72,7 @@
             }
         </style>
 
+        <x-kepala-app />
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="min-h-[100dvh] h-[100dvh] overflow-hidden font-['Jua'] select-none">
@@ -106,16 +107,20 @@
                 <!-- Tombol & Modal Pengaturan Suara di Pojok Kanan Atas -->
                 <x-sound-settings />
 
-                <!-- Main Content: 3 Custom Image Buttons -->
-                <div class="flex-1 w-full flex items-center justify-center py-2 overflow-visible">
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 md:gap-10 lg:gap-14 items-center justify-items-center w-full max-w-6xl mx-auto px-4">
+                <!-- Karakter dan keranjang, hanya di layar yang punya ruang kosong di samping papan Hasil Kerja -->
+                <img src="{{ asset('assets/c_menyapa.webp') }}" alt="" class="hidden md:block absolute bottom-1 left-6 lg:left-16 h-[40%] w-auto animate-char-idle pointer-events-none select-none">
+                <img src="{{ asset('assets/keranjang.webp') }}" alt="" class="hidden md:block absolute bottom-3 right-8 lg:right-20 h-[26%] w-auto pointer-events-none select-none">
+
+                <!-- Main Content: 4 Custom Image Buttons -->
+                <div class="flex-1 w-full flex items-center justify-center pt-20 sm:pt-24 md:pt-28 lg:pt-2 pendek:pt-[4.6rem] pb-2 overflow-visible relative">
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8 md:gap-10 lg:gap-14 pendek:gap-3 items-center justify-items-center w-full max-w-6xl mx-auto px-4">
                         
                         <!-- Sub-menu 1: Ide Bisnisku (Selalu Terbuka) -->
                         <div class="w-full flex justify-center">
                             <a href="{{ route('bisnisku.ide-bisnis') }}" data-sfx="hover" class="group transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer block text-center focus:outline-none">
                                 <img src="{{ asset('assets/IDE.webp') }}" 
                                      alt="Ide Bisnisku" 
-                                     class="w-full max-w-[280px] sm:max-w-[320px] md:max-w-[360px] lg:max-w-[400px] max-h-[58vh] md:max-h-[64vh] h-auto object-contain drop-shadow-[0_12px_24px_rgba(0,0,0,0.3)] group-hover:brightness-105 select-none">
+                                     class="w-full max-w-[280px] sm:max-w-[320px] md:max-w-[360px] lg:max-w-[400px] max-h-[58dvh] md:max-h-[64dvh] pendek:max-h-[calc((100dvh-6.6rem)/2)] h-auto object-contain drop-shadow-[0_12px_24px_rgba(0,0,0,0.3)] group-hover:brightness-105 select-none">
                             </a>
                         </div>
 
@@ -129,20 +134,18 @@
                                 <img id="btnRencanaImg" 
                                      src="{{ asset('assets/RENCANA.webp') }}" 
                                      alt="Rencana Keuangan" 
-                                     class="w-full max-w-[280px] sm:max-w-[320px] md:max-w-[360px] lg:max-w-[400px] max-h-[58vh] md:max-h-[64vh] h-auto object-contain drop-shadow-[0_12px_24px_rgba(0,0,0,0.3)] select-none transition-all duration-700 {{ (!$canRencana || $justUnlockedRencana) ? 'filter grayscale brightness-50 opacity-70' : 'group-hover:brightness-105' }}">
+                                     class="w-full max-w-[280px] sm:max-w-[320px] md:max-w-[360px] lg:max-w-[400px] max-h-[58dvh] md:max-h-[64dvh] pendek:max-h-[calc((100dvh-6.6rem)/2)] h-auto object-contain drop-shadow-[0_12px_24px_rgba(0,0,0,0.3)] select-none transition-all duration-700 {{ (!$canRencana || $justUnlockedRencana) ? 'filter grayscale brightness-75 opacity-90' : 'group-hover:brightness-105' }}">
                             </a>
 
                             <!-- Lock Overlay Rencana Keuangan -->
                             @if(!$canRencana || $justUnlockedRencana)
-                            <div id="lockOverlayRencana" class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none z-20">
-                                <div class="lock-icon-wrap w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-black/65 border-3 border-amber-300 flex items-center justify-center shadow-[0_8px_20px_rgba(0,0,0,0.6)] backdrop-blur-sm transition-all">
-                                    <svg class="w-8 h-8 sm:w-10 sm:h-10 text-amber-300 drop-shadow" fill="currentColor" viewBox="0 0 24 24">
+                            <div id="lockOverlayRencana" class="absolute inset-x-0 bottom-0 flex justify-center pointer-events-none z-20">
+                                <div class="lock-icon-wrap flex items-center gap-1.5 rounded-full bg-[#4A2A12] border-2 border-amber-300 px-3 py-1 text-xs sm:text-sm text-amber-100">
+                                    <svg class="w-4 h-4 sm:w-5 sm:h-5 text-amber-300" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                         <path fill-rule="evenodd" d="M12 1.5a5.25 5.25 0 0 0-5.25 5.25v3a3 3 0 0 0-3 3v6.75a3 3 0 0 0 3 3h10.5a3 3 0 0 0 3-3v-6.75a3 3 0 0 0-3-3v-3c0-2.9-2.35-5.25-5.25-5.25Zm3.75 8.25v-3a3.75 3.75 0 1 0-7.5 0v3h7.5Z" clip-rule="evenodd" />
                                     </svg>
-                                </div>
-                                <span class="mt-2 text-xs sm:text-sm font-bold text-white bg-black/75 px-3.5 py-1 rounded-full border border-amber-200/40 shadow">
                                     Terkunci
-                                </span>
+                                </div>
                             </div>
                             @endif
                         </div>
@@ -157,22 +160,29 @@
                                 <img id="btnPengembanganImg" 
                                      src="{{ asset('assets/PENGEMBANGAN.webp') }}" 
                                      alt="Pengembangan Bisnis" 
-                                     class="w-full max-w-[280px] sm:max-w-[320px] md:max-w-[360px] lg:max-w-[400px] max-h-[58vh] md:max-h-[64vh] h-auto object-contain drop-shadow-[0_12px_24px_rgba(0,0,0,0.3)] select-none transition-all duration-700 {{ (!$canPengembangan || $justUnlockedPengembangan) ? 'filter grayscale brightness-50 opacity-70' : 'group-hover:brightness-105' }}">
+                                     class="w-full max-w-[280px] sm:max-w-[320px] md:max-w-[360px] lg:max-w-[400px] max-h-[58dvh] md:max-h-[64dvh] pendek:max-h-[calc((100dvh-6.6rem)/2)] h-auto object-contain drop-shadow-[0_12px_24px_rgba(0,0,0,0.3)] select-none transition-all duration-700 {{ (!$canPengembangan || $justUnlockedPengembangan) ? 'filter grayscale brightness-75 opacity-90' : 'group-hover:brightness-105' }}">
                             </a>
 
                             <!-- Lock Overlay Pengembangan Bisnis -->
                             @if(!$canPengembangan || $justUnlockedPengembangan)
-                            <div id="lockOverlayPengembangan" class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none z-20">
-                                <div class="lock-icon-wrap w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-black/65 border-3 border-amber-300 flex items-center justify-center shadow-[0_8px_20px_rgba(0,0,0,0.6)] backdrop-blur-sm transition-all">
-                                    <svg class="w-8 h-8 sm:w-10 sm:h-10 text-amber-300 drop-shadow" fill="currentColor" viewBox="0 0 24 24">
+                            <div id="lockOverlayPengembangan" class="absolute inset-x-0 bottom-0 flex justify-center pointer-events-none z-20">
+                                <div class="lock-icon-wrap flex items-center gap-1.5 rounded-full bg-[#4A2A12] border-2 border-amber-300 px-3 py-1 text-xs sm:text-sm text-amber-100">
+                                    <svg class="w-4 h-4 sm:w-5 sm:h-5 text-amber-300" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                         <path fill-rule="evenodd" d="M12 1.5a5.25 5.25 0 0 0-5.25 5.25v3a3 3 0 0 0-3 3v6.75a3 3 0 0 0 3 3h10.5a3 3 0 0 0 3-3v-6.75a3 3 0 0 0-3-3v-3c0-2.9-2.35-5.25-5.25-5.25Zm3.75 8.25v-3a3.75 3.75 0 1 0-7.5 0v3h7.5Z" clip-rule="evenodd" />
                                     </svg>
-                                </div>
-                                <span class="mt-2 text-xs sm:text-sm font-bold text-white bg-black/75 px-3.5 py-1 rounded-full border border-amber-200/40 shadow">
                                     Terkunci
-                                </span>
+                                </div>
                             </div>
                             @endif
+                        </div>
+
+                        <!-- Hasil Kerja (Selalu Terbuka) -->
+                        <div class="w-full flex justify-center md:col-start-2">
+                            <a href="{{ route('bisnisku.hasil') }}" data-sfx="hover" class="group transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer block text-center">
+                                <img src="{{ asset('assets/hasil-kerja.webp') }}"
+                                     alt="Hasil Kerja"
+                                     class="w-full max-w-[280px] sm:max-w-[320px] md:max-w-[360px] lg:max-w-[400px] pendek:max-h-[calc((100dvh-6.6rem)/2)] h-auto object-contain drop-shadow-[0_12px_24px_rgba(0,0,0,0.3)] group-hover:brightness-105 select-none">
+                            </a>
                         </div>
 
                     </div>
@@ -200,7 +210,7 @@
                             // 2. Burst / vanish the lock and glow the button to normal color
                             setTimeout(() => {
                                 lockOverlay.classList.add('animate-unlock-burst');
-                                img.classList.remove('filter', 'grayscale', 'brightness-50', 'opacity-70');
+                                img.classList.remove('filter', 'grayscale', 'brightness-75', 'opacity-90');
                                 img.classList.add('animate-pop-glow');
                                 link.href = "{{ route('bisnisku.rencana-keuangan') }}";
                                 link.classList.remove('cursor-not-allowed', 'opacity-90');
@@ -227,7 +237,7 @@
 
                             setTimeout(() => {
                                 lockOverlay.classList.add('animate-unlock-burst');
-                                img.classList.remove('filter', 'grayscale', 'brightness-50', 'opacity-70');
+                                img.classList.remove('filter', 'grayscale', 'brightness-75', 'opacity-90');
                                 img.classList.add('animate-pop-glow');
                                 link.href = "{{ route('bisnisku.pengembangan-bisnis') }}";
                                 link.classList.remove('cursor-not-allowed', 'opacity-90');

@@ -27,6 +27,7 @@ class ProfileController extends Controller
         // Validasi: Nomor absen tidak boleh sama dengan siswa lain
         if (!empty($noAbsen)) {
             $duplicate = \App\Models\User::where('is_admin', 0)
+                ->where('school_class_id', $user->school_class_id)
                 ->where('id', '!=', $user->id)
                 ->where('no_absen', $noAbsen)
                 ->exists();

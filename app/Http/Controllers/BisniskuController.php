@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Models\SpendingItem;
 use App\Models\StudentSubmission;
+use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 
 class BisniskuController extends Controller
@@ -23,6 +25,70 @@ class BisniskuController extends Controller
         ];
 
         return view('bisnisku.index', compact('progress'));
+    }
+
+    public function hasil(Request $request)
+    {
+        $saya = Auth::user()->load('submissions');
+        $barang = SpendingItem::orderBy('order_num')->pluck('name', 'id');
+        $hasil = $this->susunHasil($saya, $barang);
+
+        // Hanya teman sekelas yang keenam tugasnya selesai.
+        $daftarTeman = $saya->school_class_id
+            ? User::where('school_class_id', $saya->school_class_id)
+                ->where('is_admin', false)
+                ->whereKeyNot($saya->id)
+                ->with('submissions')
+                ->get()
+                ->each(fn ($siswa) => $siswa->hasil = $this->susunHasil($siswa, $barang))
+                ->filter(fn ($siswa) => $siswa->hasil->every('status', 'Selesai'))
+                ->sortBy('no_absen', SORT_NATURAL)
+                ->values()
+            : collect();
+
+        // Teman diambil dari daftar di atas, jadi ID siswa kelas lain tidak bisa dibuka.
+        $teman = $daftarTeman->firstWhere('id', $request->integer('teman'));
+
+        // no-store: app.js tidak boleh menampilkan salinan lama setelah siswa mengirim jawaban baru.
+        return response()
+            ->view('bisnisku.hasil', [
+                'hasil' => $hasil,
+                'selesai' => $hasil->where('status', 'Selesai')->count(),
+                'daftarTeman' => $daftarTeman,
+                'teman' => $teman,
+                'tab' => $teman || $request->query('tab') === 'teman' ? 'teman' : 'saya',
+            ])
+            ->header('Cache-Control', 'no-store, private');
+    }
+
+    private function susunHasil(User $siswa, Collection $barang): Collection
+    {
+        $jawaban = $siswa->submissions->sortBy('id')->keyBy('step_key');
+        $rupiah = fn ($nilai) => 'Rp'.number_format((int) $nilai, 0, ',', '.');
+        $tugas = function (string $modul, string $judul, string $step, callable $isi) use ($jawaban) {
+            $sub = $jawaban->get($step);
+            $status = match (true) {
+                ! $sub => 'Belum dikerjakan',
+                ($sub->payload['is_correct'] ?? true) === false => 'Belum tepat',
+                default => 'Selesai',
+            };
+
+            return ['modul' => $modul, 'judul' => $judul, 'status' => $status, 'isi' => $sub ? $isi($sub->payload ?? [], $sub) : []];
+        };
+
+        return collect([
+            $tugas('Ide Bisnisku', 'Ide usaha', 'ide_bisnis', fn ($p, $sub) => isset($p['ide'])
+                ? ['Ide produk' => $p['ide'], 'Alasan' => $p['alasan'] ?? '-']
+                : ['Jawaban' => $sub->answer_text]),
+            $tugas('Rencana Keuangan', 'Belanja kebutuhan produksi', 'game_belanja', fn ($p) => [
+                'Barang yang dipilih' => $barang->only($p['selected_ids'] ?? [])->implode("\n"),
+                'Total belanja' => $rupiah($p['total_spending'] ?? 0),
+            ]),
+            $tugas('Rencana Keuangan', 'Sisa modal', 'hitung_modal', fn ($p) => ['Jawaban' => $rupiah($p['numeric_answer'] ?? 0)]),
+            $tugas('Pengembangan Bisnis', 'Total uang usaha', 'hitung_total_usaha', fn ($p, $sub) => ['Jawaban' => $rupiah($p['total_usaha'] ?? $sub->answer_text)]),
+            $tugas('Pengembangan Bisnis', 'Mengapa pengusaha perlu menyimpan sebagian uangnya?', 'studi_kasus_tabungan', fn ($p, $sub) => ['Jawaban' => $sub->answer_text]),
+            $tugas('Pengembangan Bisnis', 'Investasi apa yang kamu pilih agar bisnismu maju?', 'studi_kasus_investasi', fn ($p, $sub) => ['Jawaban' => $sub->answer_text]),
+        ]);
     }
 
     public function ideBisnis()
@@ -83,9 +149,9 @@ class BisniskuController extends Controller
 
     public function checkGameBelanja(Request $request)
     {
-        $selectedIds = $request->input('selected_ids', []);
-        
-        if (!is_array($selectedIds) || count($selectedIds) !== 3) {
+        $selectedIds = array_values(array_unique(array_filter((array) $request->input('selected_ids', []), 'is_numeric')));
+
+        if (count($selectedIds) !== 3) {
             return response()->json([
                 'status' => 'error',
                 'is_correct' => false,

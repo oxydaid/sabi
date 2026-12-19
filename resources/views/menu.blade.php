@@ -177,6 +177,7 @@
             }
         </style>
 
+        <x-kepala-app />
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="min-h-[100dvh] h-[100dvh] overflow-hidden font-['Jua'] select-none">
@@ -209,7 +210,7 @@
                     <div class="animate-tree-sway pointer-events-none">
                         <img src="{{ asset('assets/pohon.webp') }}" 
                              alt="Pohon Kiri" 
-                             class="h-[58vh] sm:h-[75vh] md:h-[88vh] w-auto drop-shadow-md select-none opacity-85 sm:opacity-100 pointer-events-none">
+                             class="h-[58dvh] sm:h-[75dvh] md:h-[88dvh] w-auto drop-shadow-md select-none opacity-85 sm:opacity-100 pointer-events-none">
                     </div>
                 </div>
 
@@ -217,7 +218,7 @@
                     <div class="animate-tree-sway pointer-events-none" style="animation-delay: -3s;">
                         <img src="{{ asset('assets/pohon.webp') }}" 
                              alt="Pohon Kanan (Mirrored)" 
-                             class="h-[58vh] sm:h-[75vh] md:h-[88vh] w-auto drop-shadow-md select-none opacity-85 sm:opacity-100 pointer-events-none">
+                             class="h-[58dvh] sm:h-[75dvh] md:h-[88dvh] w-auto drop-shadow-md select-none opacity-85 sm:opacity-100 pointer-events-none">
                     </div>
                 </div>
 
@@ -234,7 +235,7 @@
                      4. KARAKTER C_MENYAPA & CLOUD CHAT (DI SISI KIRI)
                      ============================================================ -->
                 <!-- Karakter c_menyapa (Berada di kiri bawah di layer belakang z-20, ukuran berbasis tinggi container %) -->
-                <div class="absolute z-20 pointer-events-none animate-char-entrance-left bottom-0 left-0 sm:left-2 md:left-4 lg:left-6 h-[68%] sm:h-[74%] md:h-[80%] max-h-[560px] flex items-end">
+                <div class="absolute z-20 pointer-events-none animate-char-entrance-left bottom-0 left-0 sm:left-2 md:left-4 lg:left-6 h-[68%] sm:h-[74%] md:h-[80%] max-h-[min(560px,48vw)] flex items-end">
                     <div class="animate-char-idle h-full flex items-end">
                         <img src="{{ asset('assets/c_menyapa.webp') }}" 
                              alt="Karakter Menyapa" 
@@ -243,11 +244,11 @@
                 </div>
 
                 <!-- Cloud Chat Bubble (Dekat dengan Karakter, Layer Depan z-30) -->
-                <div class="absolute z-30 left-[180px] sm:left-[210px] md:left-[270px] lg:left-[330px] xl:left-[380px] top-[40%] sm:top-[42%] md:top-[44%] -translate-y-1/2 max-w-[180px] sm:max-w-[230px] md:max-w-[300px] lg:max-w-[360px] xl:max-w-[400px] pointer-events-auto animate-bubble-float select-none">
+                <div class="absolute z-30 left-[180px] sm:left-[210px] md:left-[270px] lg:left-[330px] xl:left-[380px] pendek:left-[calc(100dvh*0.56+1rem)] pendek:right-[calc((100dvh-5.4rem)*0.85+3rem)] top-[40%] sm:top-[42%] md:top-[44%] -translate-y-1/2 max-w-[180px] sm:max-w-[230px] md:max-w-[300px] lg:max-w-[360px] xl:max-w-[400px] pendek:max-w-[20rem] pointer-events-auto animate-bubble-float select-none">
                     <div class="relative" style="filter: drop-shadow(-6px 6px 0 #7FBFC9);">
                         <!-- White Speech Bubble Box -->
                         <div class="bg-white rounded-[18px] sm:rounded-[22px] md:rounded-[28px] px-3 sm:px-4 md:px-5 py-2 sm:py-3 md:py-3.5 text-left shadow-sm">
-                            <p class="text-[#785135] text-[11px] sm:text-xs md:text-sm lg:text-base xl:text-lg font-['Jua'] leading-snug sm:leading-relaxed tracking-wide">
+                            <p class="text-[#785135] text-xs sm:text-xs md:text-sm lg:text-base xl:text-lg pendek:text-base font-['Jua'] leading-snug sm:leading-relaxed tracking-wide">
                                 Halo <span id="greetingUserName">{{ auth()->user()->name ?? 'Teman' }}</span>! Selamat datang di SABI! Yuk, belajar jadi pengusaha hebat dengan cara yang asyik 
                             </p>
                         </div>
@@ -264,7 +265,7 @@
                 <!-- ============================================================
                      5. TOMBOL MENU UTAMA (GAMBAR TOMBOL KUSTOM)
                      ============================================================ -->
-                <div class="absolute right-3 sm:right-5 md:right-7 lg:right-10 xl:right-14 top-[52%] -translate-y-1/2 z-30 flex flex-col items-center gap-2 sm:gap-2.5 md:gap-3 lg:gap-3.5 w-[190px] sm:w-[240px] md:w-[300px] lg:w-[370px] xl:w-[420px]">
+                <div class="absolute right-3 sm:right-5 md:right-7 lg:right-10 xl:right-14 top-[52%] -translate-y-1/2 pendek:top-[3.7rem] pendek:translate-y-0 z-30 flex flex-col items-center gap-2 sm:gap-2.5 md:gap-3 lg:gap-3.5 w-[190px] sm:w-[240px] md:w-[300px] lg:w-[370px] xl:w-[420px] pendek:gap-[0.35rem] pendek:w-[calc((100dvh-5.4rem)*0.85)]">
                     
                     <!-- 1. Tombol MULAI BISNISKU -->
                     <a href="{{ route('bisnisku') }}" 
@@ -329,10 +330,10 @@
                          style="background: linear-gradient(180deg, #9E531F 0%, #7E3E11 25%, #9E531F 30%, #6E330C 65%, #8A4416 70%, #522204 100%);">
                         
                         <!-- 4 Baut Sudut -->
-                        <div class="absolute top-3 left-3 w-4 h-4 rounded-full bg-gradient-to-br from-[#E6BC7E] to-[#6A3F14] border border-[#3E1A04] shadow-inner flex items-center justify-center text-[10px] text-[#3E1A04] font-black select-none pointer-events-none"></div>
-                        <div class="absolute top-3 right-3 w-4 h-4 rounded-full bg-gradient-to-br from-[#E6BC7E] to-[#6A3F14] border border-[#3E1A04] shadow-inner flex items-center justify-center text-[10px] text-[#3E1A04] font-black select-none pointer-events-none"></div>
-                        <div class="absolute bottom-3 left-3 w-4 h-4 rounded-full bg-gradient-to-br from-[#E6BC7E] to-[#6A3F14] border border-[#3E1A04] shadow-inner flex items-center justify-center text-[10px] text-[#3E1A04] font-black select-none pointer-events-none"></div>
-                        <div class="absolute bottom-3 right-3 w-4 h-4 rounded-full bg-gradient-to-br from-[#E6BC7E] to-[#6A3F14] border border-[#3E1A04] shadow-inner flex items-center justify-center text-[10px] text-[#3E1A04] font-black select-none pointer-events-none"></div>
+                        <div class="absolute top-3 left-3 w-4 h-4 rounded-full bg-gradient-to-br from-[#E6BC7E] to-[#6A3F14] border border-[#3E1A04] shadow-inner flex items-center justify-center text-xs text-[#3E1A04] font-black select-none pointer-events-none"></div>
+                        <div class="absolute top-3 right-3 w-4 h-4 rounded-full bg-gradient-to-br from-[#E6BC7E] to-[#6A3F14] border border-[#3E1A04] shadow-inner flex items-center justify-center text-xs text-[#3E1A04] font-black select-none pointer-events-none"></div>
+                        <div class="absolute bottom-3 left-3 w-4 h-4 rounded-full bg-gradient-to-br from-[#E6BC7E] to-[#6A3F14] border border-[#3E1A04] shadow-inner flex items-center justify-center text-xs text-[#3E1A04] font-black select-none pointer-events-none"></div>
+                        <div class="absolute bottom-3 right-3 w-4 h-4 rounded-full bg-gradient-to-br from-[#E6BC7E] to-[#6A3F14] border border-[#3E1A04] shadow-inner flex items-center justify-center text-xs text-[#3E1A04] font-black select-none pointer-events-none"></div>
 
                         <!-- Tombol Tutup (X) -->
                         <button type="button" 
@@ -394,14 +395,14 @@
 
                     <!-- Modal Box Papan Kayu -->
                     <div id="profileBox" 
-                         class="relative z-10 w-full max-w-[430px] transform scale-90 transition-all duration-300 rounded-3xl border-4 border-[#3D1804] px-6 py-6 shadow-[0_20px_40px_rgba(0,0,0,0.5),0_8px_0_#280E02,inset_0_2px_0_rgba(255,255,255,0.25),inset_0_-3px_0_rgba(0,0,0,0.35)]"
+                         class="relative z-10 w-full max-w-[430px] pendek:max-w-[36rem] transform scale-90 transition-all duration-300 rounded-3xl border-4 border-[#3D1804] px-6 py-6 shadow-[0_20px_40px_rgba(0,0,0,0.5),0_8px_0_#280E02,inset_0_2px_0_rgba(255,255,255,0.25),inset_0_-3px_0_rgba(0,0,0,0.35)]"
                          style="background: linear-gradient(180deg, #9E531F 0%, #7E3E11 25%, #9E531F 30%, #6E330C 65%, #8A4416 70%, #522204 100%);">
                         
                         <!-- 4 Baut Sudut -->
-                        <div class="absolute top-3 left-3 w-4 h-4 rounded-full bg-gradient-to-br from-[#E6BC7E] to-[#6A3F14] border border-[#3E1A04] shadow-inner flex items-center justify-center text-[10px] text-[#3E1A04] font-black select-none pointer-events-none"></div>
-                        <div class="absolute top-3 right-3 w-4 h-4 rounded-full bg-gradient-to-br from-[#E6BC7E] to-[#6A3F14] border border-[#3E1A04] shadow-inner flex items-center justify-center text-[10px] text-[#3E1A04] font-black select-none pointer-events-none"></div>
-                        <div class="absolute bottom-3 left-3 w-4 h-4 rounded-full bg-gradient-to-br from-[#E6BC7E] to-[#6A3F14] border border-[#3E1A04] shadow-inner flex items-center justify-center text-[10px] text-[#3E1A04] font-black select-none pointer-events-none"></div>
-                        <div class="absolute bottom-3 right-3 w-4 h-4 rounded-full bg-gradient-to-br from-[#E6BC7E] to-[#6A3F14] border border-[#3E1A04] shadow-inner flex items-center justify-center text-[10px] text-[#3E1A04] font-black select-none pointer-events-none"></div>
+                        <div class="absolute top-3 left-3 w-4 h-4 rounded-full bg-gradient-to-br from-[#E6BC7E] to-[#6A3F14] border border-[#3E1A04] shadow-inner flex items-center justify-center text-xs text-[#3E1A04] font-black select-none pointer-events-none"></div>
+                        <div class="absolute top-3 right-3 w-4 h-4 rounded-full bg-gradient-to-br from-[#E6BC7E] to-[#6A3F14] border border-[#3E1A04] shadow-inner flex items-center justify-center text-xs text-[#3E1A04] font-black select-none pointer-events-none"></div>
+                        <div class="absolute bottom-3 left-3 w-4 h-4 rounded-full bg-gradient-to-br from-[#E6BC7E] to-[#6A3F14] border border-[#3E1A04] shadow-inner flex items-center justify-center text-xs text-[#3E1A04] font-black select-none pointer-events-none"></div>
+                        <div class="absolute bottom-3 right-3 w-4 h-4 rounded-full bg-gradient-to-br from-[#E6BC7E] to-[#6A3F14] border border-[#3E1A04] shadow-inner flex items-center justify-center text-xs text-[#3E1A04] font-black select-none pointer-events-none"></div>
 
                         <!-- Tombol Tutup (X) -->
                         <button type="button" 
@@ -415,7 +416,7 @@
 
                         <!-- Header Modal -->
                         <div class="text-center mb-3">
-                            <div class="w-14 h-14 mx-auto mb-1.5 flex items-center justify-center">
+                            <div class="pendek:hidden w-14 h-14 mx-auto mb-1.5 flex items-center justify-center">
                                 <img src="{{ asset('assets/profile_button.webp') }}" alt="Profil" class="w-full h-full object-contain drop-shadow-md">
                             </div>
                             <h2 class="text-2xl sm:text-3xl font-bold text-[#FFF2A6] tracking-wide" 
@@ -431,7 +432,7 @@
                         <div class="rounded-2xl border-3 border-[#612A07] bg-gradient-to-b from-[#FFFDF0] to-[#FCEEC7] p-4 sm:p-5 shadow-[inset_0_2px_4px_rgba(0,0,0,0.15)] space-y-3.5">
                             
                             <!-- Form Edit Profil -->
-                            <form id="profileForm" onsubmit="handleProfileSubmit(event)" class="space-y-3">
+                            <form id="profileForm" onsubmit="handleProfileSubmit(event)" class="space-y-3 pendek:space-y-0 pendek:grid pendek:grid-cols-[2fr_1fr] pendek:gap-3">
                                 @csrf
 
                                 <!-- Input Nama Lengkap -->
@@ -464,10 +465,10 @@
                                 </div>
 
                                 <!-- Pesan Notifikasi Sukses / Error -->
-                                <div id="profileAlert" class="hidden rounded-xl p-2.5 text-center text-xs font-bold font-['Plus_Jakarta_Sans'] transition-all"></div>
+                                <div id="profileAlert" class="pendek:col-span-full hidden rounded-xl p-2.5 text-center text-xs font-bold font-['Plus_Jakarta_Sans'] transition-all"></div>
 
                                 <!-- Tombol Simpan Perubahan -->
-                                <div class="pt-1">
+                                <div class="pt-1 pendek:col-span-full">
                                     <button id="profileSubmitBtn" 
                                             type="submit" 
                                             data-sfx="click"
@@ -481,7 +482,7 @@
                             </form>
 
                             <!-- Catatan Bantuan & Tombol Ganti Akun -->
-                            <div class="pt-1 border-t border-[#E6BC7E]/60 flex items-center justify-between text-[11px] text-[#8A4416]">
+                            <div class="pt-1 border-t border-[#E6BC7E]/60 flex items-center justify-between text-xs text-[#8A4416]">
                                 <span>Progres otomatis terhubung</span>
                                 <button type="button" onclick="handleExitWeb()" class="font-bold underline hover:text-[#522204] cursor-pointer">
                                     Keluar / Ganti Akun

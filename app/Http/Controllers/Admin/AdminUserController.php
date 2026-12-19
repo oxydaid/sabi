@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Models\SchoolClass;
 use App\Models\StudentSubmission;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -11,8 +12,9 @@ class AdminUserController extends AdminController
     public function index(Request $request)
     {
         $search = $request->query('q');
+        $kelas = $request->query('kelas');
 
-        $query = User::where('is_admin', 0)->withCount('submissions');
+        $query = User::where('is_admin', 0)->inKelas($kelas)->with('schoolClass')->withCount('submissions');
 
         if ($search) {
             $query->where(function ($q) use ($search) {
@@ -26,6 +28,8 @@ class AdminUserController extends AdminController
         return view('admin.users.index', [
             'users' => $users,
             'search' => $search,
+            'kelas' => $kelas,
+            'classes' => SchoolClass::orderBy('school_name')->orderBy('name')->get(),
         ]);
     }
 

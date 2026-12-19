@@ -86,6 +86,7 @@ SABI adalah web-app pembelajaran berbasis gamifikasi yang memadukan:
     - `id`: BIGINT (PK, Auto Increment)
     - `name`: VARCHAR(255)
     - `no_absen`: VARCHAR(50) (Opsional/Siswa)
+    - `school_class_id`: BIGINT (FK -> `school_classes.id`, kosong untuk admin)
     - `email`: VARCHAR(255) (Nullable/Unique)
     - `password`: VARCHAR(255) (Bcrypt hashed)
     - `avatar`: VARCHAR(255) (Path gambar atau identifier avatar)
@@ -143,7 +144,19 @@ SABI adalah web-app pembelajaran berbasis gamifikasi yang memadukan:
     - `correct_option`: CHAR(1) (`a`, `b`, `c`, atau `d`)
     - `timestamps`: `created_at`, `updated_at`
 
-### 5.6 Tabel Pendukung: `page_contents` & `instrument_items`
+### 5.6 Model SchoolClass (Tabel: `school_classes`)
+
+- **Lokasi File**: [app/Models/SchoolClass.php](./app/Models/SchoolClass.php)
+- **Deskripsi**: Kelas beserta kode masuk siswa, untuk satu atau beberapa sekolah.
+- **Struktur Kolom**:
+    - `id`: BIGINT (PK)
+    - `school_name`: VARCHAR(100)
+    - `name`: VARCHAR(50)
+    - `code`: VARCHAR(10) (Unique)
+    - `is_active`: BOOLEAN (Jika `false`, siswa tidak bisa masuk dan siswa yang sedang masuk dikeluarkan)
+    - `timestamps`: `created_at`, `updated_at`
+
+### 5.7 Tabel Pendukung: `page_contents` & `instrument_items`
 
 - `page_contents`: Menampung konten halaman dinamis/slide (`asal-usul`, `profil-seniman`, `tentang-media`, `alat-musik-oklik`).
 - `instrument_items`: Metadata instrumen Oklik (`name`, `description`, `model_path` `.glb`, `audio_path` `.m4a`).
@@ -154,7 +167,7 @@ SABI adalah web-app pembelajaran berbasis gamifikasi yang memadukan:
 
 ### FR-01: Otentikasi & Profil Pengguna
 
-- **FR-01.1**: Sistem menyediakan registrasi dan login siswa dengan field Nama, Nomor Absen, dan Password.
+- **FR-01.1**: Sistem menyediakan registrasi dan login siswa dengan field Kode Kelas, Nama, dan Nomor Absen (tanpa password). Nama dan nomor absen hanya dicek di dalam kelas yang sama.
 - **FR-01.2**: Sistem menyediakan portal login khusus administrator di `/admin/login` dengan validasi `is_admin = true` via [AdminMiddleware](./app/Http/Middleware/AdminMiddleware.php).
 - **FR-01.3**: Siswa dapat mengedit profil dan memilih avatar karakter visual di `/profile`.
 
@@ -177,6 +190,8 @@ SABI adalah web-app pembelajaran berbasis gamifikasi yang memadukan:
 - **FR-02.5 (Studi Kasus Tabungan & Investasi)**:
     - Siswa mengisi esai analisis pengelolaan tabungan usaha (`step_key = 'studi_kasus_tabungan'`).
     - Siswa mengisi esai rencana investasi pengembangan usaha (`step_key = 'studi_kasus_investasi'`).
+
+- **FR-02.6 (Hasil Kerja)**: Siswa melihat status dan isi jawabannya sendiri untuk keenam tugas di `/bisnisku/hasil`, dari menu Bisnisku. Halaman ini selalu terbuka. Tab Teman Sekelas menampilkan jawaban siswa lain di kelas yang sama yang keenam tugasnya sudah selesai.
 
 ### FR-03: Mini Game Platformer 2D & Level Editor
 
@@ -216,13 +231,14 @@ SABI adalah web-app pembelajaran berbasis gamifikasi yang memadukan:
     - Sheet 3: _Modul 1 (Ide Bisnis)_
     - Sheet 4: _Modul 2 (Rencana Keuangan)_
     - Sheet 5: _Modul 3 (Pengembangan Bisnis)_
+- **FR-06.5**: Manajemen kelas (tambah, edit, buka/tutup, hapus kelas kosong) dan filter siswa, jawaban, serta ekspor Excel per sekolah atau kelas.
 
 ---
 
 ## 7. Spesifikasi Kebutuhan Non-Fungsional (Non-Functional Requirements)
 
 1. **Responsivitas & Layout Adaptif**:
-    - Aplikasi menerapkan mode _landscape enforcement_ pada perangkat _mobile_ (`class="landscape-force"`) untuk kenyamanan gameplay canvas dan simulasi visual.
+    - Aplikasi menerapkan mode _landscape enforcement_ pada perangkat _mobile_ (`class="landscape-force"`) untuk kenyamanan gameplay canvas dan simulasi visual. Di layar tegak hanya tampil ajakan memutar HP. Android masuk layar penuh otomatis saat layar disentuh; di iPhone layar penuh hanya tersedia lewat **Tambah ke Layar Utama**.
 2. **Performa & Media Caching**:
     - Asset 3D dan audio menggunakan query versioning otomatis `?v=<filemtime>-<filesize>` untuk memastikan browser tidak menahan _stale cache_ saat ada pembaharuan aset.
 3. **Audio Experience**:
@@ -238,13 +254,11 @@ SABI adalah web-app pembelajaran berbasis gamifikasi yang memadukan:
 | HTTP Method | Route Name                                  | URI                                          | Handler                                        |
 | :---------- | :------------------------------------------ | :------------------------------------------- | :--------------------------------------------- |
 | `GET`       | `welcome`                                   | `/`                                          | Closure -> `welcome.blade.php`                 |
-| `GET`       | `login`                                     | `/login`                                     | `AuthController@showLogin`                     |
 | `POST`      | `login.submit`                              | `/login`                                     | `AuthController@login`                         |
-| `GET`       | `register`                                  | `/register`                                  | `AuthController@showRegister`                  |
-| `POST`      | `register.submit`                           | `/register`                                  | `AuthController@register`                      |
 | `POST`      | `logout`                                    | `/logout`                                    | `AuthController@logout`                        |
 | `GET`       | `menu`                                      | `/menu`                                      | Closure -> `menu.blade.php`                    |
 | `GET`       | `bisnisku`                                  | `/bisnisku`                                  | `BisniskuController@index`                     |
+| `GET`       | `bisnisku.hasil`                            | `/bisnisku/hasil`                            | `BisniskuController@hasil`                     |
 | `GET`       | `bisnisku.ide-bisnis`                       | `/bisnisku/ide-bisnis`                       | `BisniskuController@ideBisnis`                 |
 | `POST`      | `bisnisku.ide-bisnis.submit`                | `/bisnisku/ide-bisnis`                       | `BisniskuController@submitIdeBisnis`           |
 | `GET`       | `bisnisku.rencana-keuangan`                 | `/bisnisku/rencana-keuangan`                 | `BisniskuController@rencanaKeuangan`           |

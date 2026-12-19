@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\SchoolClass;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -33,12 +34,18 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
+        $kelas = SchoolClass::firstOrCreate(
+            ['code' => 'CONTOH'],
+            ['school_name' => 'Sekolah Contoh', 'name' => 'Kelas Contoh'],
+        );
+
         // Akun Siswa 1
         User::updateOrCreate(
             ['email' => 'budi@sabi.local'],
             [
                 'name' => 'Budi Santoso',
                 'no_absen' => '01',
+                'school_class_id' => $kelas->id,
                 'password' => Hash::make('sabi123'),
                 'avatar' => 'co',
                 'is_admin' => false,
@@ -51,6 +58,7 @@ class DatabaseSeeder extends Seeder
             [
                 'name' => 'Siti Rahma',
                 'no_absen' => '02',
+                'school_class_id' => $kelas->id,
                 'password' => Hash::make('sabi123'),
                 'avatar' => 'ce',
                 'is_admin' => false,

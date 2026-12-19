@@ -41,11 +41,12 @@
         </div>
 
         <!-- Search Form -->
-        <form method="GET" action="{{ route('admin.submissions.index') }}" class="flex items-center gap-3">
+        <form method="GET" action="{{ route('admin.submissions.index') }}" class="flex flex-wrap items-center gap-3">
             @if ($stepFilter)
                 <input type="hidden" name="module" value="{{ $stepFilter }}">
             @endif
-            <div class="relative flex-1">
+            @include('admin.partials.kelas-filter')
+            <div class="relative flex-1 min-w-48">
                 <input type="text" name="q" value="{{ $search }}" placeholder="Cari berdasarkan nama siswa..."
                        class="w-full h-11 pl-10 pr-4 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium text-slate-800 placeholder-slate-400 outline-none focus:bg-white focus:border-[#0077B6] focus:ring-2 focus:ring-[#0077B6]/20 transition-all">
                 <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
@@ -55,12 +56,12 @@
             <button type="submit" class="h-11 px-5 rounded-xl bg-[#0077B6] hover:bg-[#005f92] text-white text-xs font-bold transition-all shadow-sm shadow-[#0077B6]/20 shrink-0">
                 Cari
             </button>
-            @if ($search || $stepFilter)
+            @if ($search || $stepFilter || $kelas)
                 <a href="{{ route('admin.submissions.index') }}" class="h-11 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold transition-all flex items-center justify-center shrink-0">
                     Reset
                 </a>
             @endif
-            <a href="{{ route('admin.submissions.export-excel') }}" 
+            <a href="{{ route('admin.submissions.export-excel', array_filter(['kelas' => $kelas])) }}" 
                class="h-11 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-sm shadow-emerald-600/25 flex items-center gap-2 shrink-0"
                title="Download Rekap Data Jawaban dalam Format Microsoft Excel">
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
@@ -109,6 +110,9 @@
                             <td class="py-4 px-6">
                                 <div>
                                     <div class="font-bold text-slate-900 text-sm">{{ $sub->user->name ?? 'Siswa (Telah Dihapus)' }}</div>
+                                    @if($sub->user?->schoolClass)
+                                        <div class="text-[11px] font-medium text-slate-500">{{ $sub->user->schoolClass->label() }}</div>
+                                    @endif
                                     @if(!empty($sub->user->no_absen))
                                         <div class="text-[11px] font-medium text-slate-400">Absen: {{ $sub->user->no_absen }}</div>
                                     @endif

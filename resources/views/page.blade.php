@@ -35,6 +35,7 @@
             }
         </style>
 
+        <x-kepala-app />
         @vite(['resources/css/app.css', 'resources/js/app.js'])
 
         @if (($slug ?? '') === 'alat-musik-oklik')
@@ -556,7 +557,7 @@
                                     </button>
                                 </div>
 
-                                <div data-profile-seniman-text-wrap class="flex-1 min-w-0 h-auto md:h-full overflow-y-auto pr-0 md:pr-2 pt-2 md:pt-10 min-h-0 max-h-[42vh] md:max-h-none">
+                                <div data-profile-seniman-text-wrap class="flex-1 min-w-0 h-auto md:h-full overflow-y-auto pr-0 md:pr-2 pt-2 md:pt-10 min-h-0 max-h-[42dvh] md:max-h-none">
                                     <div class="font-['Jua'] text-slate-900 leading-relaxed whitespace-pre-line text-sm sm:text-base md:text-base" data-font-target data-font-base="1.05">
                                         <div data-profile-seniman-text>{{ $profileSlides[0]['body'] }}</div>
                                     </div>
@@ -584,40 +585,69 @@
                     </div>
                 </div>
             @elseif (($slug ?? '') === 'tentang-media')
-                <div class="absolute inset-x-0 top-[15%] md:top-[18%] bottom-3 md:bottom-5 flex flex-col items-center justify-center px-4 md:px-8 overflow-y-auto">
+                <div class="absolute inset-x-0 top-[15%] md:top-[18%] pendek:top-[4.9rem] bottom-3 md:bottom-5 flex flex-col items-center justify-center px-4 md:px-8 overflow-y-auto">
                     
                     <!-- Slide 1: Pengertian Media (Ukuran Disamakan dengan Capaian Pembelajaran) -->
-                    <div id="tabContentPengertian" class="flex-1 w-full flex items-center justify-center py-2 overflow-visible">
-                        <div class="w-full flex justify-center max-w-6xl mx-auto px-2 sm:px-4">
+                    <div id="tabContentPengertian" class="flex-1 w-full flex items-center justify-center py-2 pendek:min-h-0 pendek:py-0 overflow-visible">
+                        <div class="w-full flex justify-center pendek:h-full pendek:items-center max-w-6xl mx-auto px-2 sm:px-4">
                             <img src="{{ asset('assets/pengertian_media.webp') }}" 
                                  alt="Pengertian Media" 
-                                 class="w-full max-w-[260px] sm:max-w-[380px] md:max-w-[480px] lg:max-w-[540px] max-h-[60vh] sm:max-h-[66vh] md:max-h-[72vh] object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.3)] hover:scale-105 transition-transform duration-300 select-none">
+                                 class="pendek:hidden w-full max-w-[260px] sm:max-w-[380px] md:max-w-[480px] lg:max-w-[540px] max-h-[60dvh] sm:max-h-[66dvh] md:max-h-[72dvh] object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.3)] hover:scale-105 transition-transform duration-300 select-none">
+                            <x-papan-teks judul="Pengertian Media" class="hidden pendek:block max-w-[38rem]">
+                                SABI (Sarana Asyik Kelola Bisnisku) adalah media pembelajaran yang mengajak kamu mengenal literasi finansial sejak dini melalui permainan seru menjadi pengelola usaha kerajinan kulit kerang khas Surabaya. Yuk, belajar mengelola uang, menjalankan usaha, dan mengambil keputusan sambil bermain! Selamat bermain dan memulai bisnismu, Sobat SABI!
+                            </x-papan-teks>
                         </div>
                     </div>
 
                     <!-- Slide 2: Capaian dan Tujuan Pembelajaran (Side-by-side) -->
-                    <div id="tabContentCapaian" class="hidden flex-1 w-full flex items-center justify-center py-2 overflow-visible">
-                        <div class="grid grid-cols-2 gap-2.5 sm:gap-6 md:gap-8 lg:gap-14 items-center justify-items-center w-full max-w-6xl mx-auto px-2 sm:px-4">
-                            <div class="w-full flex justify-center">
-                                <img src="{{ asset('assets/CAPAIAN.webp') }}" alt="Capaian Pembelajaran" class="w-full max-w-[260px] sm:max-w-[380px] md:max-w-[480px] lg:max-w-[540px] max-h-[60vh] sm:max-h-[66vh] md:max-h-[72vh] object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.3)] hover:scale-105 transition-transform duration-300 select-none">
+                    <div id="tabContentCapaian" class="hidden flex-1 w-full flex items-center justify-center py-2 pendek:min-h-0 pendek:py-0 overflow-visible">
+                        <div class="grid grid-cols-2 gap-2.5 sm:gap-6 md:gap-8 lg:gap-14 items-center justify-items-center w-full max-w-6xl mx-auto px-2 sm:px-4 pendek:h-full pendek:gap-3 pendek:px-0">
+                            <div class="w-full flex justify-center pendek:h-full pendek:min-h-0 pendek:items-center">
+                                <img src="{{ asset('assets/CAPAIAN.webp') }}" alt="Capaian Pembelajaran" class="pendek:hidden w-full max-w-[260px] sm:max-w-[380px] md:max-w-[480px] lg:max-w-[540px] max-h-[60dvh] sm:max-h-[66dvh] md:max-h-[72dvh] object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.3)] hover:scale-105 transition-transform duration-300 select-none">
+                                <x-papan-teks judul="Capaian Pembelajaran" class="hidden pendek:block [&>div]:text-sm!">
+                                    Murid mengenal macam kegiatan ekonomi masyarakat dan ekonomi kreatif di lingkungan sekitar yang berfungsi sebagai dasar untuk melakukan suatu tindakan; untuk digunakan dalam mengambil suatu keputusan atau menyelesaikan permasalahan yang berkaitan dengan kehidupan sehari-hari berdasarkan pemahamannya terhadap materi yang dipelajari.
+                                </x-papan-teks>
                             </div>
-                            <div class="w-full flex justify-center">
-                                <img src="{{ asset('assets/TUJUAN.webp') }}" alt="Tujuan Pembelajaran" class="w-full max-w-[260px] sm:max-w-[380px] md:max-w-[480px] lg:max-w-[540px] max-h-[60vh] sm:max-h-[66vh] md:max-h-[72vh] object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.3)] hover:scale-105 transition-transform duration-300 select-none">
+                            <div class="w-full flex justify-center pendek:h-full pendek:min-h-0 pendek:items-center">
+                                <img src="{{ asset('assets/TUJUAN.webp') }}" alt="Tujuan Pembelajaran" class="pendek:hidden w-full max-w-[260px] sm:max-w-[380px] md:max-w-[480px] lg:max-w-[540px] max-h-[60dvh] sm:max-h-[66dvh] md:max-h-[72dvh] object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.3)] hover:scale-105 transition-transform duration-300 select-none">
+                                <x-papan-teks judul="Tujuan Pembelajaran" class="hidden pendek:block [&>div]:text-sm!">
+                                    <ol class="list-decimal space-y-1 pl-5">
+                                        <li>Sebagai pengusaha, kamu bisa menghubungkan bisnismu dengan cara mendapatkan uang.</li>
+                                        <li>Sebagai pengusaha, kamu bisa menganalisis rencana pengeluaran bisnismu dengan bijak.</li>
+                                        <li>Sebagai pengusaha, kamu bisa mengaitkan pentingnya punya tabungan untuk keadaan darurat di masa depan.</li>
+                                        <li>Sebagai pengusaha, kamu bisa menilai keputusan investasi agar bisnismu mendapat keuntungan di masa depan.</li>
+                                    </ol>
+                                </x-papan-teks>
                             </div>
                         </div>
                     </div>
 
                     <!-- Slide 3: Profil Tim Pengembang -->
-                    <div id="tabContentProfil" class="hidden flex-1 w-full flex items-center justify-center py-2 overflow-visible">
-                        <div class="grid grid-cols-3 gap-3 sm:gap-6 md:gap-8 lg:gap-12 items-center justify-items-center w-full max-w-7xl mx-auto px-2 sm:px-4">
-                            <div class="w-full flex justify-center">
-                                <img src="{{ asset('assets/pengembang1.webp') }}" alt="Pengembang 1" class="w-full max-w-[280px] sm:max-w-[340px] md:max-w-[400px] lg:max-w-[460px] max-h-[62vh] md:max-h-[68vh] object-contain drop-shadow-[0_12px_24px_rgba(0,0,0,0.3)] hover:scale-105 transition-transform duration-300 select-none">
+                    <div id="tabContentProfil" class="hidden flex-1 w-full flex items-center justify-center py-2 pendek:min-h-0 pendek:py-0 overflow-visible">
+                        <div class="grid grid-cols-3 gap-3 sm:gap-6 md:gap-8 lg:gap-12 items-center justify-items-center w-full max-w-7xl mx-auto px-2 sm:px-4 pendek:h-full pendek:gap-3 pendek:px-0">
+                            <div class="w-full flex justify-center pendek:h-full pendek:min-h-0 pendek:items-center">
+                                <img src="{{ asset('assets/pengembang1.webp') }}" alt="Pengembang 1" class="pendek:hidden w-full max-w-[280px] sm:max-w-[340px] md:max-w-[400px] lg:max-w-[460px] max-h-[62dvh] md:max-h-[68dvh] object-contain drop-shadow-[0_12px_24px_rgba(0,0,0,0.3)] hover:scale-105 transition-transform duration-300 select-none">
+                                <x-papan-teks judul="Profil Pengembang 1" class="hidden pendek:block w-full text-center">
+                                    <div class="mx-auto mb-1.5 aspect-square w-[min(36dvh,9rem)] rounded-lg bg-no-repeat" style="background-image: url('{{ asset('assets/pengembang1.webp') }}'); background-size: 289%; background-position: 50% 43.5%;"></div>
+                                    <p>Arya Mahendra, S.Pd.</p>
+                                    <p class="text-sm">S2 Pendidikan Dasar<br>Universitas Negeri Surabaya</p>
+                                </x-papan-teks>
                             </div>
-                            <div class="w-full flex justify-center">
-                                <img src="{{ asset('assets/pengembang2.webp') }}" alt="Pengembang 2" class="w-full max-w-[280px] sm:max-w-[340px] md:max-w-[400px] lg:max-w-[460px] max-h-[62vh] md:max-h-[68vh] object-contain drop-shadow-[0_12px_24px_rgba(0,0,0,0.3)] hover:scale-105 transition-transform duration-300 select-none">
+                            <div class="w-full flex justify-center pendek:h-full pendek:min-h-0 pendek:items-center">
+                                <img src="{{ asset('assets/pengembang2.webp') }}" alt="Pengembang 2" class="pendek:hidden w-full max-w-[280px] sm:max-w-[340px] md:max-w-[400px] lg:max-w-[460px] max-h-[62dvh] md:max-h-[68dvh] object-contain drop-shadow-[0_12px_24px_rgba(0,0,0,0.3)] hover:scale-105 transition-transform duration-300 select-none">
+                                <x-papan-teks judul="Profil Pengembang 2" class="hidden pendek:block w-full text-center">
+                                    <div class="mx-auto mb-1.5 aspect-square w-[min(36dvh,9rem)] rounded-lg bg-no-repeat" style="background-image: url('{{ asset('assets/pengembang2.webp') }}'); background-size: 289%; background-position: 50% 43.5%;"></div>
+                                    <p>Dr. Putri Rachmadyanti, M.Pd.</p>
+                                    <p class="text-sm">S2 Pendidikan Dasar<br>Universitas Negeri Surabaya</p>
+                                </x-papan-teks>
                             </div>
-                            <div class="w-full flex justify-center">
-                                <img src="{{ asset('assets/pengembang3.webp') }}" alt="Pengembang 3" class="w-full max-w-[280px] sm:max-w-[340px] md:max-w-[400px] lg:max-w-[460px] max-h-[62vh] md:max-h-[68vh] object-contain drop-shadow-[0_12px_24px_rgba(0,0,0,0.3)] hover:scale-105 transition-transform duration-300 select-none">
+                            <div class="w-full flex justify-center pendek:h-full pendek:min-h-0 pendek:items-center">
+                                <img src="{{ asset('assets/pengembang3.webp') }}" alt="Pengembang 3" class="pendek:hidden w-full max-w-[280px] sm:max-w-[340px] md:max-w-[400px] lg:max-w-[460px] max-h-[62dvh] md:max-h-[68dvh] object-contain drop-shadow-[0_12px_24px_rgba(0,0,0,0.3)] hover:scale-105 transition-transform duration-300 select-none">
+                                <x-papan-teks judul="Profil Pengembang 3" class="hidden pendek:block w-full text-center">
+                                    <div class="mx-auto mb-1.5 aspect-square w-[min(36dvh,9rem)] rounded-lg bg-no-repeat" style="background-image: url('{{ asset('assets/pengembang3.webp') }}'); background-size: 289%; background-position: 50% 43.5%;"></div>
+                                    <p>Dr. Ganes Gunansyah, M.Pd.</p>
+                                    <p class="text-sm">S2 Pendidikan Dasar<br>Universitas Negeri Surabaya</p>
+                                </x-papan-teks>
                             </div>
                         </div>
                     </div>

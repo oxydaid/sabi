@@ -14,52 +14,10 @@
 
         <script>
             window.__SABI_BGM_URL = "{{ asset('assets/underthesea.mp3') }}";
-            window.__SABI_ALL_ASSETS = [
-                "{{ asset('assets/pantai.webp') }}",
-                "{{ asset('assets/sabi.webp') }}",
-                "{{ asset('assets/c_kerang.webp') }}",
-                "{{ asset('assets/c_menyapa.webp') }}",
-                "{{ asset('assets/c_ide.webp') }}",
-                "{{ asset('assets/c_berpikir.webp') }}",
-                "{{ asset('assets/c_jempol.webp') }}",
-                "{{ asset('assets/c_aksesoris.webp') }}",
-                "{{ asset('assets/pohon.webp') }}",
-                "{{ asset('assets/kapal.webp') }}",
-                "{{ asset('assets/mulai.webp') }}",
-                "{{ asset('assets/menubisnisku.webp') }}",
-                "{{ asset('assets/menupanduan.webp') }}",
-                "{{ asset('assets/menutentangmedia.webp') }}",
-                "{{ asset('assets/idebisnisku.webp') }}",
-                "{{ asset('assets/rencanakeuangan.webp') }}",
-                "{{ asset('assets/pengembanganbisnis.webp') }}",
-                "{{ asset('assets/mulaibisnisku_button.webp') }}",
-                "{{ asset('assets/panduan_button.webp') }}",
-                "{{ asset('assets/tentang_button.webp') }}",
-                "{{ asset('assets/pengaturan_button.webp') }}",
-                "{{ asset('assets/profile_button.webp') }}",
-                "{{ asset('assets/pengertian_media.webp') }}",
-                "{{ asset('assets/home_button.webp') }}",
-                "{{ asset('assets/left_button.webp') }}",
-                "{{ asset('assets/right_button.webp') }}",
-                "{{ asset('assets/exit_button.webp') }}",
-                "{{ asset('assets/IDE.webp') }}",
-                "{{ asset('assets/RENCANA.webp') }}",
-                "{{ asset('assets/PENGEMBANGAN.webp') }}",
-                "{{ asset('assets/TUJUAN.webp') }}",
-                "{{ asset('assets/CAPAIAN.webp') }}",
-                "{{ asset('assets/pengembang1.webp') }}",
-                "{{ asset('assets/pengembang2.webp') }}",
-                "{{ asset('assets/pengembang3.webp') }}",
-                "{{ asset('assets/gelang.webp') }}",
-                "{{ asset('assets/kalung.webp') }}",
-                "{{ asset('assets/ganci.webp') }}",
-                "{{ asset('assets/hiasan.webp') }}",
-                "{{ asset('assets/keranjang.webp') }}",
-                "{{ asset('assets/pantaikenjeran.webp') }}",
-                "{{ asset('assets/mesinrusakfix.webp') }}",
-                "{{ asset('assets/pesaing.webp') }}"
-            ];
-            window.__SABI_PREFETCH_ROUTES = [
+            // Layar loading hanya menunggu gambar beranda dan menu utama; sisanya menyusul di belakang.
+            window.__SABI_ASET_AWAL = {{ Js::from(array_map(fn ($n) => asset("assets/{$n}.webp"), ['pantai', 'sabi', 'c_menyapa', 'pohon', 'kapal', 'mulai', 'mulaibisnisku_button', 'panduan_button', 'tentang_button', 'exit_button', 'pengaturan_button', 'profile_button'])) }};
+            window.__SABI_ASET_LANJUTAN = {{ Js::from(array_map(fn ($n) => asset("assets/{$n}.webp"), ['c_kerang', 'c_ide', 'c_berpikir', 'c_jempol', 'c_aksesoris', 'menubisnisku', 'menupanduan', 'menutentangmedia', 'idebisnisku', 'rencanakeuangan', 'pengembanganbisnis', 'pengertian_media', 'home_button', 'left_button', 'right_button', 'IDE', 'RENCANA', 'PENGEMBANGAN', 'TUJUAN', 'CAPAIAN', 'pengembang1', 'pengembang2', 'pengembang3', 'gelang', 'kalung', 'ganci', 'hiasan', 'keranjang', 'pantaikenjeran', 'mesinrusakfix', 'pesaing', 'hasil-kerja', 'menuhasilkerja'])) }};
+            window.__SABI_PREFETCH_ROUTES = @guest [] @else [
                 "{{ route('menu') }}",
                 "{{ route('petunjuk') }}",
                 "{{ route('page', ['slug' => 'tentang-media']) }}",
@@ -67,10 +25,11 @@
                 "{{ route('bisnisku.ide-bisnis') }}",
                 "{{ route('bisnisku.rencana-keuangan') }}",
                 "{{ route('bisnisku.pengembangan-bisnis') }}"
-            ];
+            ] @endguest;
         </script>
 
         <!-- Styles / Scripts -->
+        <x-kepala-app />
         @vite(['resources/css/app.css', 'resources/js/app.js'])
         @livewireStyles
     </head>
@@ -109,7 +68,7 @@
             <div class="absolute -bottom-6 sm:-bottom-8 left-0 sm:left-4 md:left-10 z-20 pointer-events-none">
                 <img src="{{ asset('assets/c_kerang.webp') }}" 
                      alt="Karakter Sabiku" 
-                     class="h-[48vh] sm:h-[55vh] md:h-[62vh] max-h-[460px] w-auto drop-shadow-[0_12px_20px_rgba(0,0,0,0.3)]">
+                     class="h-[48dvh] sm:h-[55dvh] md:h-[62dvh] max-h-[460px] w-auto drop-shadow-[0_12px_20px_rgba(0,0,0,0.3)]">
             </div>
         </div>
 

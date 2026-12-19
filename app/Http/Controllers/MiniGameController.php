@@ -73,11 +73,7 @@ class MiniGameController extends Controller
         $levelId = $request->query('level_id');
         $activeLevel = null;
 
-        if ($levelId) {
-            $activeLevel = GameLevel::find($levelId);
-        } else {
-            $activeLevel = $levels->first();
-        }
+        $activeLevel = $levelId ? GameLevel::find($levelId) : $levels->first();
 
         return view('minigame', [
             'questions' => $questions,
@@ -330,14 +326,14 @@ class MiniGameController extends Controller
             'quiz_correct' => ['required', 'integer', 'min:0'],
         ]);
 
-        $coins = (int) $request->input('coins');
-        $quizCorrect = (int) $request->input('quiz_correct');
+        // Skor dihitung di browser, jadi batasi dengan isi peta terbesar: koin dan NPC kuis yang ada.
+        $levels = GameLevel::pluck('map_data');
+        $coins = min((int) $request->input('coins'), (int) $levels->map(fn ($m) => count($m['coins'] ?? []))->max());
+        $quizCorrect = min((int) $request->input('quiz_correct'), (int) $levels->map(fn ($m) => count($m['npcs'] ?? []))->max());
         $earnedPoints = $coins + ($quizCorrect * 10);
 
         if (Auth::check()) {
-            $user = Auth::user();
-            $newPoints = ($user->quiz_points ?? 0) + $earnedPoints;
-            $user->update(['quiz_points' => $newPoints]);
+            Auth::user()->increment('quiz_points', $earnedPoints);
         }
 
         return response()->json([

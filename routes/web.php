@@ -14,7 +14,6 @@ use App\Http\Controllers\QuizController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Facades\Schema;
 
 Route::get('/', function () {
     return view('welcome');
@@ -25,30 +24,35 @@ Route::get('/play', function () {
         return redirect()->route('menu');
     }
 
-    return redirect()->route('login');
+    return redirect('/?masuk=1');
 })->name('play');
 
+// Tautan lama: halaman masuk dan daftar sudah diganti pop-up di halaman depan.
+foreach (['/login', '/register'] as $lama) {
+    Route::get($lama, fn () => redirect('/?masuk=1'));
+}
+
 Route::get('/admin/login', [AdminAuthController::class, 'showLogin'])->name('admin.login');
-Route::post('/admin/login', [AdminAuthController::class, 'login'])->name('admin.login.submit');
+Route::post('/admin/login', [AdminAuthController::class, 'login'])->middleware('throttle:5,1')->name('admin.login.submit');
 
 Route::middleware('guest')->group(function () {
-    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-    Route::post('/login', [AuthController::class, 'login']);
-
-    Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
-    Route::post('/register', [AuthController::class, 'register']);
+    // Dikirim dari pop-up di halaman depan; tidak ada halaman /login tersendiri.
+    // Satu sekolah bisa berbagi satu IP, jadi batasnya longgar; cukup untuk menahan tebak-tebakan kode kelas.
+    Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:30,1')->name('login');
 });
 
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
 
 Route::get('/menu', function () {
     return view('menu');
-})->middleware('auth')->name('menu');
+})->middleware(['auth', 'kelas.aktif'])->name('menu');
 
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth', 'kelas.aktif'])->group(function () {
     // Menu Utama Bisnisku
     Route::get('/bisnisku', [BisniskuController::class, 'index'])->name('bisnisku');
     
+    Route::get('/bisnisku/hasil', [BisniskuController::class, 'hasil'])->name('bisnisku.hasil');
+
     // Sub-menu 1: Ide Bisnisku
     Route::get('/bisnisku/ide-bisnis', [BisniskuController::class, 'ideBisnis'])->name('bisnisku.ide-bisnis');
     Route::post('/bisnisku/ide-bisnis', [BisniskuController::class, 'submitIdeBisnis'])->name('bisnisku.ide-bisnis.submit');
@@ -97,6 +101,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/quiz/result', [QuizController::class, 'result'])->name('quiz.result');
 });
 
+use App\Http\Controllers\Admin\AdminSchoolClassController;
 use App\Http\Controllers\Admin\AdminSpendingItemController;
 use App\Http\Controllers\Admin\AdminSubmissionController;
 
@@ -116,13 +121,22 @@ Route::prefix('admin')->name('admin.')->middleware('admin')->group(function () {
     Route::post('/spending-items/{id}', [AdminSpendingItemController::class, 'update'])->name('spending-items.update');
     Route::post('/spending-items/{id}/delete', [AdminSpendingItemController::class, 'destroy'])->name('spending-items.destroy');
 
+    // Kelas & Kode Masuk
+    Route::get('/classes', [AdminSchoolClassController::class, 'index'])->name('classes.index');
+    Route::get('/classes/create', [AdminSchoolClassController::class, 'create'])->name('classes.create');
+    Route::post('/classes', [AdminSchoolClassController::class, 'store'])->name('classes.store');
+    Route::get('/classes/{id}/edit', [AdminSchoolClassController::class, 'edit'])->name('classes.edit');
+    Route::post('/classes/{id}', [AdminSchoolClassController::class, 'update'])->name('classes.update');
+    Route::post('/classes/{id}/toggle', [AdminSchoolClassController::class, 'toggle'])->name('classes.toggle');
+    Route::post('/classes/{id}/delete', [AdminSchoolClassController::class, 'destroy'])->name('classes.destroy');
+
     // Data Siswa
     Route::get('/users', [AdminUserController::class, 'index'])->name('users.index');
     Route::post('/users/{id}/reset-progress', [AdminUserController::class, 'resetProgress'])->name('users.reset-progress');
     Route::post('/users/{id}/delete', [AdminUserController::class, 'destroy'])->name('users.destroy');
 });
 
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth', 'kelas.aktif'])->group(function () {
 
     Route::get('/page/{slug}', function (string $slug) {
         $allowed = [
@@ -157,32 +171,6 @@ Route::middleware('auth')->group(function () {
 
             return $url;
         };
-
-        if ($slug === 'asal-usul' && Schema::hasTable('page_contents')) {
-            if (! $content || ! is_string($content->body ?? null) || trim((string) $content->body) === '') {
-                $slidesBody = json_encode([
-                    'assets/slide1.png',
-                    'assets/slide2.png',
-                    'assets/slide3.png',
-                    'assets/slide4.png',
-                    'assets/slide5.png',
-                ], JSON_UNESCAPED_SLASHES);
-
-                $createdAt = DB::table('page_contents')->where('slug', $slug)->value('created_at') ?? now();
-
-                DB::table('page_contents')->updateOrInsert(
-                    ['slug' => $slug],
-                    [
-                        'title' => $content?->title ?? $allowed[$slug],
-                        'body' => $slidesBody,
-                        'updated_at' => now(),
-                        'created_at' => $createdAt,
-                    ]
-                );
-
-                $content = DB::table('page_contents')->where('slug', $slug)->first();
-            }
-        }
 
         $oklikSettings = null;
         if ($slug === 'alat-musik-oklik') {
@@ -234,100 +222,28 @@ Route::middleware('auth')->group(function () {
                 return null;
             };
 
-            $seed = [
-                [
-                    'page_slug' => 'alat-musik-oklik',
-                    'position' => 1,
-                    'name' => 'Klur',
-                    'description' => implode("\n\n", [
-                        'Klur merupakan bagian dari gedhug, jika tidak ada klur tidak ada gedhug.',
-                    ]),
-                    'model_path' => 'assets/klur.glb',
-                ],
-                [
-                    'page_slug' => 'alat-musik-oklik',
-                    'position' => 2,
-                    'name' => 'Thintil Kerep',
-                    'description' => implode("\n\n", [
-                        'Thintil Kerep berperan sebagai pengisi ritme rapat yang membuat pola permainan terdengar lebih “rame” dan hidup.',
-                        'Umumnya dimainkan pada bagian-bagian tertentu untuk memperkaya dinamika iringan.',
-                    ]),
-                    'model_path' => 'assets/thintilkerep.glb',
-                ],
-                [
-                    'page_slug' => 'alat-musik-oklik',
-                    'position' => 3,
-                    'name' => 'Thintil Arang',
-                    'description' => implode("\n\n", [
-                        'Thintil Arang mengisi aksen ritme yang lebih renggang, sehingga memberi ruang pada ketukan dasar dan variasi instrumen lain.',
-                        'Kombinasi pola rapat dan renggang membuat permainan Oklik terdengar seimbang.',
-                    ]),
-                    'model_path' => 'assets/thintilarang.glb',
-                ],
-                [
-                    'page_slug' => 'alat-musik-oklik',
-                    'position' => 4,
-                    'name' => 'Gedhug',
-                    'description' => implode("\n\n", [
-                        'Gedhug bisa menghasilkan 3 suara yaitu nada A, B dan C.',
-                        'Suara yang dihasilkan dari nada A sama dengan bunyi “thak” pada alat musik kendang.',
-                        'Suara yang dihasilkan dari nada B sama dengan bunyi bass.',
-                        'Suara yang dihasilkan nada C sama dengan bunyi klur.',
-                    ]),
-                    'model_path' => 'assets/gedhug.glb',
-                ],
-            ];
-
-            if (Schema::hasTable('instrument_items')) {
-                DB::table('instrument_items')
-                    ->where('page_slug', $slug)
-                    ->where('model_path', 'like', '%thur.glb')
-                    ->update(['model_path' => 'assets/klur.glb']);
-
-                $existingCount = (int) DB::table('instrument_items')->where('page_slug', $slug)->count();
-                if ($existingCount === 0) {
-                    foreach ($seed as $row) {
-                        $payload = array_merge($row, [
-                            'created_at' => now(),
-                            'updated_at' => now(),
-                        ]);
-                        if (Schema::hasColumn('instrument_items', 'audio_path')) {
-                            $payload['audio_path'] = null;
-                        }
-                        DB::table('instrument_items')->insert($payload);
+            $instruments = DB::table('instrument_items')
+                ->where('page_slug', $slug)
+                ->orderBy('position')
+                ->get()
+                ->map(function ($row) use ($assetVersioned, $resolveAudio) {
+                    $modelPath = is_string($row->model_path ?? null) ? trim($row->model_path) : '';
+                    $normalizedModelPath = ltrim($modelPath, '/');
+                    if (str_ends_with($normalizedModelPath, 'thur.glb')) {
+                        $normalizedModelPath = 'assets/klur.glb';
                     }
-                }
 
-                $instruments = DB::table('instrument_items')
-                    ->where('page_slug', $slug)
-                    ->orderBy('position')
-                    ->get()
-                    ->map(function ($row) use ($assetVersioned, $resolveAudio) {
-                        $modelPath = is_string($row->model_path ?? null) ? trim($row->model_path) : '';
-                        $normalizedModelPath = ltrim($modelPath, '/');
-                        if (str_ends_with($normalizedModelPath, 'thur.glb')) {
-                            $normalizedModelPath = 'assets/klur.glb';
-                        }
+                    $audioPath = is_string($row->audio_path ?? null) ? trim((string) $row->audio_path) : '';
+                    $audioUrl = $audioPath !== '' ? $assetVersioned($audioPath) : $resolveAudio($row->name, $normalizedModelPath);
 
-                        $audioPath = is_string($row->audio_path ?? null) ? trim((string) $row->audio_path) : '';
-                        $audioUrl = $audioPath !== '' ? $assetVersioned($audioPath) : $resolveAudio($row->name, $normalizedModelPath);
-
-                        return [
-                            'name' => $row->name,
-                            'description' => $row->description,
-                            'src' => $assetVersioned($normalizedModelPath),
-                            'audio' => $audioUrl,
-                        ];
-                    })
-                    ->values();
-            } else {
-                $instruments = collect($seed)->map(fn ($row) => [
-                    'name' => $row['name'],
-                    'description' => $row['description'],
-                    'src' => $assetVersioned($row['model_path']),
-                    'audio' => $resolveAudio($row['name'], $row['model_path']),
-                ])->values();
-            }
+                    return [
+                        'name' => $row->name,
+                        'description' => $row->description,
+                        'src' => $assetVersioned($normalizedModelPath),
+                        'audio' => $audioUrl,
+                    ];
+                })
+                ->values();
         }
 
         return view('page', [

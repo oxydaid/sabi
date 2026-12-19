@@ -12,7 +12,8 @@
             </p>
         </div>
 
-        <form method="GET" action="{{ route('admin.users.index') }}" class="flex items-center gap-3">
+        <form method="GET" action="{{ route('admin.users.index') }}" class="flex flex-wrap sm:justify-end items-center gap-3">
+            @include('admin.partials.kelas-filter')
             <div class="relative">
                 <input type="text" name="q" value="{{ $search }}" placeholder="Cari nama / no. absen..."
                        class="w-64 h-11 pl-10 pr-4 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium text-slate-800 placeholder-slate-400 outline-none focus:bg-white focus:border-[#0077B6] focus:ring-2 focus:ring-[#0077B6]/20 transition-all">
@@ -23,7 +24,7 @@
             <button type="submit" class="h-11 px-4 rounded-xl bg-[#0077B6] hover:bg-[#005f92] text-white text-xs font-bold transition-all shadow-sm shadow-[#0077B6]/20">
                 Cari
             </button>
-            @if ($search)
+            @if ($search || $kelas)
                 <a href="{{ route('admin.users.index') }}" class="h-11 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold transition-all flex items-center justify-center">
                     Reset
                 </a>
@@ -38,6 +39,7 @@
                 <thead>
                     <tr class="bg-slate-50/80 border-b border-slate-200 text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
                         <th class="py-4 px-6">Nama Siswa</th>
+                        <th class="py-4 px-6">Kelas</th>
                         <th class="py-4 px-6 text-center">No. Absen</th>
                         <th class="py-4 px-6">Karakter</th>
                         <th class="py-4 px-6">Kegiatan / Jawaban Terisi</th>
@@ -54,6 +56,7 @@
                                     <div class="text-[11px] font-medium text-slate-400">ID #{{ $user->id }}</div>
                                 </div>
                             </td>
+                            <td class="py-4 px-6 text-xs font-medium text-slate-700">{{ $user->schoolClass?->label() ?? 'Tanpa kelas' }}</td>
                             <td class="py-4 px-6 text-center">
                                 @if($user->no_absen)
                                     <span class="inline-flex items-center justify-center px-3 py-1 rounded-xl bg-sky-50 border border-sky-200 text-xs font-black text-sky-800">
@@ -82,7 +85,7 @@
                             <td class="py-4 px-6 text-right whitespace-nowrap">
                                 <div class="flex items-center justify-end gap-2">
                                     <!-- Reset Progres -->
-                                    <form method="POST" action="{{ route('admin.users.reset-progress', $user->id) }}" onsubmit="return confirm('Reset progres belajar siswa {{ $user->name }}? Seluruh jawaban tersimpan akan dihapus.')">
+                                    <form method="POST" action="{{ route('admin.users.reset-progress', $user->id) }}" onsubmit="return confirm({{ Js::from("Reset progres belajar siswa {$user->name}? Seluruh jawaban tersimpan akan dihapus.") }})">
                                         @csrf
                                         <button type="submit"
                                                 class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-500 hover:text-white text-amber-700 transition-all text-xs font-bold inline-flex items-center gap-1.5 border border-amber-200 hover:border-amber-500">
@@ -94,7 +97,7 @@
                                     </form>
 
                                     <!-- Hapus Siswa -->
-                                    <form method="POST" action="{{ route('admin.users.destroy', $user->id) }}" onsubmit="return confirm('Hapus data siswa {{ $user->name }}?')">
+                                    <form method="POST" action="{{ route('admin.users.destroy', $user->id) }}" onsubmit="return confirm({{ Js::from("Hapus data siswa {$user->name}?") }})">
                                         @csrf
                                         <button type="submit"
                                                 class="p-2 rounded-xl bg-red-50 hover:bg-red-500 hover:text-white text-red-600 transition-all text-xs font-bold inline-flex items-center border border-red-200 hover:border-red-500">
@@ -108,7 +111,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" class="py-12 text-center text-slate-400">
+                            <td colspan="7" class="py-12 text-center text-slate-400">
                                 <p class="text-sm font-bold text-slate-500">Tidak ada data siswa ditemukan.</p>
                             </td>
                         </tr>

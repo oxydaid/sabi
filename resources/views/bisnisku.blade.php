@@ -23,6 +23,7 @@
             
         </style>
 
+        <x-kepala-app />
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="min-h-[100dvh] h-[100dvh] overflow-hidden font-['Paytone_One']">
@@ -143,7 +144,7 @@
 
         <!-- Interactive Detail Modal -->
         <div id="sectionModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-            <div class="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-3xl bg-white border-4 border-[#2D7BFF] p-6 md:p-8 shadow-2xl font-['Plus_Jakarta_Sans']">
+            <div class="relative w-full max-w-2xl max-h-[85dvh] overflow-y-auto rounded-3xl bg-white border-4 border-[#2D7BFF] p-6 md:p-8 shadow-2xl font-['Plus_Jakarta_Sans']">
                 
                 <!-- Close Button -->
                 <button type="button" onclick="closeSectionModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700 font-bold transition-transform active:scale-90" title="Tutup">

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Models\SchoolClass;
 use App\Models\StudentSubmission;
 use App\Services\StudentSubmissionExportService;
 use Illuminate\Http\Request;
@@ -12,8 +13,11 @@ class AdminSubmissionController extends AdminController
     {
         $stepFilter = $request->query('module');
         $search = $request->query('q');
+        $kelas = $request->query('kelas');
+        $inKelas = fn () => StudentSubmission::query()
+            ->when($kelas, fn ($q) => $q->whereHas('user', fn ($u) => $u->inKelas($kelas)));
 
-        $query = StudentSubmission::with('user')->latest();
+        $query = $inKelas()->with('user.schoolClass')->latest();
 
         if ($stepFilter) {
             $query->where('step_key', $stepFilter);
@@ -27,22 +31,20 @@ class AdminSubmissionController extends AdminController
 
         $submissions = $query->paginate(15)->withQueryString();
 
-        $counts = [
-            'all' => StudentSubmission::count(),
-            'ide_bisnis' => StudentSubmission::where('step_key', 'ide_bisnis')->count(),
-            'game_belanja' => StudentSubmission::where('step_key', 'game_belanja')->count(),
-            'hitung_modal' => StudentSubmission::where('step_key', 'hitung_modal')->count(),
-            'hitung_total_usaha' => StudentSubmission::where('step_key', 'hitung_total_usaha')->count(),
-            'studi_kasus_tabungan' => StudentSubmission::where('step_key', 'studi_kasus_tabungan')->count(),
-            'studi_kasus_investasi' => StudentSubmission::where('step_key', 'studi_kasus_investasi')->count(),
-        ];
+        $perStep = $inKelas()->selectRaw('step_key, COUNT(*) as jumlah')->groupBy('step_key')->pluck('jumlah', 'step_key');
+        $counts = ['all' => $perStep->sum()];
+        foreach (['ide_bisnis', 'game_belanja', 'hitung_modal', 'hitung_total_usaha', 'studi_kasus_tabungan', 'studi_kasus_investasi'] as $step) {
+            $counts[$step] = (int) $perStep->get($step, 0);
+        }
 
-        return view('admin.submissions.index', compact('submissions', 'counts', 'stepFilter', 'search'));
+        $classes = SchoolClass::orderBy('school_name')->orderBy('name')->get();
+
+        return view('admin.submissions.index', compact('submissions', 'counts', 'stepFilter', 'search', 'kelas', 'classes'));
     }
 
-    public function exportExcel(StudentSubmissionExportService $exportService)
+    public function exportExcel(Request $request, StudentSubmissionExportService $exportService)
     {
-        return $exportService->export();
+        return $exportService->export($request->query('kelas'));
     }
 
     public function destroy($id)

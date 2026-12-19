@@ -42,10 +42,10 @@
          style="background: linear-gradient(180deg, #9E531F 0%, #7E3E11 25%, #9E531F 30%, #6E330C 65%, #8A4416 70%, #522204 100%);">
         
         <!-- Baut Sudut -->
-        <div class="absolute top-3 left-3 w-4 h-4 rounded-full bg-gradient-to-br from-[#E6BC7E] to-[#6A3F14] border border-[#3E1A04] shadow-inner flex items-center justify-center text-[10px] text-[#3E1A04] font-black select-none pointer-events-none"></div>
-        <div class="absolute top-3 right-3 w-4 h-4 rounded-full bg-gradient-to-br from-[#E6BC7E] to-[#6A3F14] border border-[#3E1A04] shadow-inner flex items-center justify-center text-[10px] text-[#3E1A04] font-black select-none pointer-events-none"></div>
-        <div class="absolute bottom-3 left-3 w-4 h-4 rounded-full bg-gradient-to-br from-[#E6BC7E] to-[#6A3F14] border border-[#3E1A04] shadow-inner flex items-center justify-center text-[10px] text-[#3E1A04] font-black select-none pointer-events-none"></div>
-        <div class="absolute bottom-3 right-3 w-4 h-4 rounded-full bg-gradient-to-br from-[#E6BC7E] to-[#6A3F14] border border-[#3E1A04] shadow-inner flex items-center justify-center text-[10px] text-[#3E1A04] font-black select-none pointer-events-none"></div>
+        <div class="absolute top-3 left-3 w-4 h-4 rounded-full bg-gradient-to-br from-[#E6BC7E] to-[#6A3F14] border border-[#3E1A04] shadow-inner flex items-center justify-center text-xs text-[#3E1A04] font-black select-none pointer-events-none"></div>
+        <div class="absolute top-3 right-3 w-4 h-4 rounded-full bg-gradient-to-br from-[#E6BC7E] to-[#6A3F14] border border-[#3E1A04] shadow-inner flex items-center justify-center text-xs text-[#3E1A04] font-black select-none pointer-events-none"></div>
+        <div class="absolute bottom-3 left-3 w-4 h-4 rounded-full bg-gradient-to-br from-[#E6BC7E] to-[#6A3F14] border border-[#3E1A04] shadow-inner flex items-center justify-center text-xs text-[#3E1A04] font-black select-none pointer-events-none"></div>
+        <div class="absolute bottom-3 right-3 w-4 h-4 rounded-full bg-gradient-to-br from-[#E6BC7E] to-[#6A3F14] border border-[#3E1A04] shadow-inner flex items-center justify-center text-xs text-[#3E1A04] font-black select-none pointer-events-none"></div>
 
         <!-- Tombol Tutup (X) -->
         <button type="button" 
@@ -58,7 +58,7 @@
         </button>
 
         <!-- Header Modal -->
-        <div class="text-center mb-4">
+        <div class="text-center mb-4 pendek:mb-2">
             <h2 class="text-2xl sm:text-3xl font-bold text-[#FFF2A6] tracking-wide" 
                 style="text-shadow: 2px 2px 0 #3D1804, -2px -2px 0 #3D1804, 2px -2px 0 #3D1804, -2px 2px 0 #3D1804, 0 4px 6px rgba(0,0,0,0.4);">
                 Pengaturan Suara
@@ -69,10 +69,10 @@
         </div>
 
         <!-- Kartu Perkamen Dalam -->
-        <div class="rounded-2xl border-3 border-[#612A07] bg-gradient-to-b from-[#FFFDF0] to-[#FCEEC7] p-4 sm:p-5 shadow-[inset_0_2px_4px_rgba(0,0,0,0.15)] space-y-4">
+        <div class="rounded-2xl border-3 border-[#612A07] bg-gradient-to-b from-[#FFFDF0] to-[#FCEEC7] p-4 sm:p-5 shadow-[inset_0_2px_4px_rgba(0,0,0,0.15)] space-y-4 pendek:space-y-2.5 pendek:p-3">
             
             <!-- 1. Kontrol Musik Latar (BGM) -->
-            <div class="bg-white/90 border-2 border-[#D49B5B] rounded-xl p-3.5 shadow-sm">
+            <div class="bg-white/90 border-2 border-[#D49B5B] rounded-xl p-3.5 pendek:p-2.5 shadow-sm">
                 <div class="flex items-center justify-between mb-2">
                     <div class="flex items-center gap-2">
                         <div class="w-7 h-7 rounded-lg bg-amber-100 flex items-center justify-center text-[#B45309] shrink-0 border border-amber-200">
@@ -93,7 +93,7 @@
                 </div>
 
                 <!-- Tombol Mute / Suara -->
-                <div class="mt-2.5 flex justify-end">
+                <div class="mt-2.5 pendek:mt-1 flex justify-end">
                     <button id="bgmMuteBtn" type="button" class="px-4 py-1.5 rounded-xl bg-green-500 hover:bg-green-600 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow transition-all active:scale-95 cursor-pointer">
                         <span id="bgmMuteIcon" class="flex items-center">
                             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3">

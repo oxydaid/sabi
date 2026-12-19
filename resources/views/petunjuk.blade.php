@@ -23,6 +23,7 @@
             
         </style>
 
+        <x-kepala-app />
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="min-h-[100dvh] h-[100dvh] overflow-hidden font-['Jua']">
@@ -48,13 +49,13 @@
                 <x-sound-settings />
 
         <!-- Main Content: 4 Steps with Wood Accent Panel -->
-        <div class="absolute inset-x-0 top-[16%] md:top-[19%] bottom-4 md:bottom-6 flex items-center justify-center px-4 md:px-10 overflow-y-auto">
+        <div class="absolute inset-x-0 top-[16%] md:top-[19%] bottom-4 md:bottom-6 pendek:top-[4.4rem] pendek:bottom-2 flex items-center justify-center px-4 md:px-10 pendek:px-2 overflow-y-auto">
             <!-- Wooden Outer Frame -->
-            <div class="w-full max-w-4xl rounded-[32px] bg-gradient-to-b from-[#8C5831] via-[#734220] to-[#542F16] p-2.5 sm:p-3.5 shadow-[0_14px_28px_rgba(0,0,0,0.4),0_6px_0_#3A1F0D] border-4 border-[#A36E43]">
+            <div class="w-full max-w-4xl rounded-[32px] bg-gradient-to-b from-[#8C5831] via-[#734220] to-[#542F16] pendek:max-w-none pendek:my-auto p-2.5 sm:p-3.5 pendek:p-1.5 shadow-[0_14px_28px_rgba(0,0,0,0.4),0_6px_0_#3A1F0D] border-4 border-[#A36E43]">
                 <!-- Inner Parchment Container -->
-                <div class="rounded-[24px] bg-[#FFFBF0]/95 border-2 border-[#D4A373] p-4 sm:p-6 md:p-7 font-['Jua'] shadow-inner">
+                <div class="rounded-[24px] bg-[#FFFBF0]/95 border-2 border-[#D4A373] p-4 sm:p-6 md:p-7 pendek:p-3 font-['Jua'] shadow-inner">
                     
-                    <div class="flex items-center gap-2.5 mb-3.5 pb-2.5 border-b-2 border-[#D4A373]/50 text-[#5C351B]">
+                    <div class="flex items-center gap-2.5 mb-3.5 pb-2.5 pendek:mb-2 pendek:pb-1.5 border-b-2 border-[#D4A373]/50 text-[#5C351B]">
                         <div class="w-8 h-8 rounded-xl bg-[#8C5831] text-[#FFE8B6] flex items-center justify-center shadow-sm">
                             <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2.3" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" />
@@ -65,7 +66,7 @@
                         </h2>
                     </div>
 
-                    <div class="space-y-2.5 sm:space-y-3 font-['Jua']">
+                    <div class="space-y-2.5 sm:space-y-3 pendek:space-y-0 pendek:grid pendek:grid-cols-2 pendek:gap-2 font-['Jua']">
                         
                         <!-- Point 1 -->
                         <div class="flex items-center gap-3 p-2.5 sm:p-3 rounded-2xl bg-white/90 border-2 border-amber-200/80 shadow-sm hover:bg-white transition-colors">

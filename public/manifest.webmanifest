@@ -1,0 +1,16 @@
+{
+    "name": "SABI - Sarana Asyik Kelola Bisnisku",
+    "short_name": "SABI",
+    "lang": "id",
+    "start_url": "/",
+    "scope": "/",
+    "display": "fullscreen",
+    "display_override": ["fullscreen", "standalone"],
+    "orientation": "landscape",
+    "background_color": "#BFE6FF",
+    "theme_color": "#4A9BFF",
+    "icons": [
+        { "src": "/assets/ikon-192.png", "sizes": "192x192", "type": "image/png" },
+        { "src": "/assets/ikon-512.png", "sizes": "512x512", "type": "image/png" }
+    ]
+}

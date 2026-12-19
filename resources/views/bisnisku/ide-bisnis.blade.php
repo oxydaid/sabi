@@ -141,6 +141,7 @@
             }
         </style>
 
+        <x-kepala-app />
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="min-h-[100dvh] h-[100dvh] overflow-hidden font-['Jua'] select-none">
@@ -166,7 +167,7 @@
                     <div class="animate-tree-sway pointer-events-none">
                         <img src="{{ asset('assets/pohon.webp') }}" 
                              alt="Pohon Kiri" 
-                             class="h-[58vh] sm:h-[75vh] md:h-[88vh] w-auto drop-shadow-md select-none opacity-85 sm:opacity-100 pointer-events-none">
+                             class="h-[58dvh] sm:h-[75dvh] md:h-[88dvh] w-auto drop-shadow-md select-none opacity-85 sm:opacity-100 pointer-events-none">
                     </div>
                 </div>
 
@@ -174,7 +175,7 @@
                     <div class="animate-tree-sway pointer-events-none" style="animation-delay: -3s;">
                         <img src="{{ asset('assets/pohon.webp') }}" 
                              alt="Pohon Kanan" 
-                             class="h-[58vh] sm:h-[75vh] md:h-[88vh] w-auto drop-shadow-md select-none opacity-85 sm:opacity-100 pointer-events-none">
+                             class="h-[58dvh] sm:h-[75dvh] md:h-[88dvh] w-auto drop-shadow-md select-none opacity-85 sm:opacity-100 pointer-events-none">
                     </div>
                 </div>
 
@@ -200,7 +201,7 @@
                 <div class="absolute left-0 right-0 -top-1 sm:-top-2 md:-top-4 lg:-top-9 flex justify-center px-4 z-20 pointer-events-none">
                     <img src="{{ asset('assets/idebisnisku.webp') }}" 
                          alt="Ide Bisnisku" 
-                         class="h-13 sm:h-15 md:h-20 lg:h-32 xl:h-36 w-auto drop-shadow-xl animate-banner-float select-none pointer-events-none">
+                         class="h-13 pendek:h-18 sm:h-15 md:h-20 lg:h-32 xl:h-36 w-auto drop-shadow-xl animate-banner-float select-none pointer-events-none">
                 </div>
 
                 <!-- Tombol & Modal Pengaturan Suara di Pojok Kanan Atas -->
@@ -209,7 +210,7 @@
                 <!-- ============================================================
                      4. KARAKTER & KERANJANG DI SISI KIRI BAWAH
                      ============================================================ -->
-                <div class="absolute z-40 pointer-events-none bottom-0 left-0 sm:left-2 md:left-4 lg:left-6 h-[68%] sm:h-[74%] md:h-[80%] max-h-[560px] flex items-end">
+                <div class="absolute z-40 pointer-events-none bottom-0 left-0 sm:left-2 md:left-4 lg:left-6 h-[68%] sm:h-[74%] md:h-[80%] max-h-[min(560px,48vw)] flex items-end">
                     <div class="animate-char-idle h-full flex items-end pointer-events-none">
                         <img id="charDisplay" 
                              src="{{ asset('assets/c_kerang.webp') }}" 
@@ -217,7 +218,7 @@
                              class="h-full w-auto max-h-full object-contain object-bottom drop-shadow-[0_12px_18px_rgba(0,0,0,0.3)] select-none pointer-events-none transition-transform duration-200">
                     </div>
                     <!-- Keranjang di samping Karakter -->
-                    <div class="relative -ml-5 sm:-ml-7 md:-ml-10 lg:-ml-12 mb-3 sm:mb-5 md:mb-7 pointer-events-none animate-bubble-float shrink-0" style="animation-delay: -1.5s;">
+                    <div class="pendek:hidden relative -ml-5 sm:-ml-7 md:-ml-10 lg:-ml-12 mb-3 sm:mb-5 md:mb-7 pointer-events-none animate-bubble-float shrink-0" style="animation-delay: -1.5s;">
                         <img src="{{ asset('assets/keranjang.webp') }}" 
                              alt="Keranjang Kulit Kerang" 
                              class="w-12 sm:w-16 md:w-22 lg:w-28 h-auto drop-shadow-[0_8px_14px_rgba(0,0,0,0.3)] select-none pointer-events-none">
@@ -227,12 +228,12 @@
                 <!-- ============================================================
                      5. PANEL BUBBLE CHAT BESAR DI TENGAH - KANAN
                      ============================================================ -->
-                <div class="absolute z-30 left-[180px] sm:left-[220px] md:left-[290px] lg:left-[360px] xl:left-[410px] right-3 sm:right-6 md:right-10 top-[56%] sm:top-[56%] md:top-[54%] lg:top-[53%] -translate-y-1/2 flex items-center justify-center pointer-events-auto">
+                <div class="panel-materi absolute z-30 left-[180px] sm:left-[220px] md:left-[290px] lg:left-[360px] xl:left-[410px] right-3 sm:right-6 md:right-10 top-[56%] sm:top-[56%] md:top-[54%] lg:top-[53%] -translate-y-1/2 flex items-center justify-center pointer-events-auto">
                     
                     <div class="relative w-full max-w-3xl animate-bubble-float select-none">
                         
                         <!-- White Large Speech Bubble Card -->
-                        <div class="bg-white rounded-[24px] sm:rounded-[32px] md:rounded-[38px] border-4 border-white p-3.5 sm:p-5 md:p-7 max-h-[52vh] sm:max-h-[54vh] md:max-h-[50vh] lg:max-h-[55vh] overflow-y-auto bubble-card-shadow">
+                        <div class="kartu-materi bg-white rounded-[24px] sm:rounded-[32px] md:rounded-[38px] border-4 border-white p-3.5 sm:p-5 md:p-7 max-h-[52dvh] sm:max-h-[54dvh] md:max-h-[50dvh] lg:max-h-[55dvh] overflow-y-auto bubble-card-shadow">
                             
                             <!-- STEP 1: Pembukaan (Karakter: c_kerang) -->
                             <div id="step1" class="step-panel active flex-col items-center justify-center text-center py-6 px-2 sm:px-6">
@@ -259,7 +260,7 @@
                                             <div class="w-full h-14 sm:h-20 md:h-24 rounded-lg sm:rounded-xl bg-white flex items-center justify-center p-1 border border-amber-200/50 shadow-inner overflow-hidden">
                                                 <img src="{{ asset('assets/gelang.webp') }}" alt="Gelang Kerang" class="w-full h-full object-contain select-none pointer-events-none">
                                             </div>
-                                            <span class="mt-1 text-[10px] sm:text-xs md:text-sm font-bold text-[#6D360B] font-['Jua'] tracking-wide text-center leading-tight">
+                                            <span class="mt-1 text-xs sm:text-xs md:text-sm font-bold text-[#6D360B] font-['Jua'] tracking-wide text-center leading-tight">
                                                 Gelang Kerang
                                             </span>
                                         </div>
@@ -269,7 +270,7 @@
                                             <div class="w-full h-14 sm:h-20 md:h-24 rounded-lg sm:rounded-xl bg-white flex items-center justify-center p-1 border border-amber-200/50 shadow-inner overflow-hidden">
                                                 <img src="{{ asset('assets/kalung.webp') }}" alt="Kalung Kerang" class="w-full h-full object-contain select-none pointer-events-none">
                                             </div>
-                                            <span class="mt-1 text-[10px] sm:text-xs md:text-sm font-bold text-[#6D360B] font-['Jua'] tracking-wide text-center leading-tight">
+                                            <span class="mt-1 text-xs sm:text-xs md:text-sm font-bold text-[#6D360B] font-['Jua'] tracking-wide text-center leading-tight">
                                                 Kalung Kerang
                                             </span>
                                         </div>
@@ -279,7 +280,7 @@
                                             <div class="w-full h-14 sm:h-20 md:h-24 rounded-lg sm:rounded-xl bg-white flex items-center justify-center p-1 border border-amber-200/50 shadow-inner overflow-hidden">
                                                 <img src="{{ asset('assets/ganci.webp') }}" alt="Gantungan Kunci Kerang" class="w-full h-full object-contain select-none pointer-events-none">
                                             </div>
-                                            <span class="mt-1 text-[10px] sm:text-xs md:text-sm font-bold text-[#6D360B] font-['Jua'] tracking-wide text-center leading-tight">
+                                            <span class="mt-1 text-xs sm:text-xs md:text-sm font-bold text-[#6D360B] font-['Jua'] tracking-wide text-center leading-tight">
                                                 Gantungan Kunci
                                             </span>
                                         </div>
@@ -289,7 +290,7 @@
                                             <div class="w-full h-14 sm:h-20 md:h-24 rounded-lg sm:rounded-xl bg-white flex items-center justify-center p-1 border border-amber-200/50 shadow-inner overflow-hidden">
                                                 <img src="{{ asset('assets/hiasan.webp') }}" alt="Hiasan Kerang" class="w-full h-full object-contain select-none pointer-events-none">
                                             </div>
-                                            <span class="mt-1 text-[10px] sm:text-xs md:text-sm font-bold text-[#6D360B] font-['Jua'] tracking-wide text-center leading-tight">
+                                            <span class="mt-1 text-xs sm:text-xs md:text-sm font-bold text-[#6D360B] font-['Jua'] tracking-wide text-center leading-tight">
                                                 Hiasan Kerang
                                             </span>
                                         </div>
@@ -307,7 +308,7 @@
                                 <div class="w-full rounded-2xl overflow-hidden border-2 sm:border-3 border-[#D4A373]/70 shadow-[0_4px_12px_rgba(0,0,0,0.12)] bg-amber-50/50">
                                     <img src="{{ asset('assets/pantaikenjeran.webp') }}" 
                                          alt="Pantai Kenjeran Surabaya" 
-                                         class="w-full h-32 sm:h-40 md:h-48 lg:h-56 object-cover object-center select-none pointer-events-none hover:scale-105 transition-transform duration-300">
+                                         class="w-full h-32 sm:h-40 md:h-48 lg:h-56 pendek:h-28 object-cover object-center select-none pointer-events-none hover:scale-105 transition-transform duration-300">
                                 </div>
 
                                 <p class="text-xs sm:text-sm md:text-base lg:text-lg font-medium leading-relaxed">
@@ -374,7 +375,7 @@
                 <!-- ============================================================
                      6. BOTTOM NAVIGATION BAR (TOMBOL BACK & NEXT DI BAWAH)
                      ============================================================ -->
-                <div class="fixed md:absolute inset-x-0 bottom-3 sm:bottom-4 md:bottom-6 flex items-center justify-between px-6 sm:px-10 md:px-16 z-[10000] pointer-events-auto">
+                <div class="nav-materi fixed md:absolute inset-x-0 bottom-3 sm:bottom-4 md:bottom-6 flex items-center justify-between px-6 sm:px-10 md:px-16 z-[10000] pointer-events-auto">
                     <!-- Tombol Kembali / Back (Pojok Kiri Bawah) -->
                     <button type="button" id="btnPrev" onclick="window.navigateStep(-1)"
                             data-sfx="hover"
